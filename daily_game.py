@@ -144,6 +144,18 @@ DAILY_WORDS = [
     "MARSH",
     "NOTCH",
     "OXIDE",
+    "AZURE",
+    "IVORY",
+    "SEPIA",
+    "MAUVE",
+    "TAUPE",
+    "LILAC",
+    "EBONY",
+    "BEIGE",
+    "PEONY",
+    "DAISY",
+    "LOTUS",
+    "POPPY",
 ]
 
 DAILY_HINTS = {
@@ -726,6 +738,18 @@ DAILY_HINTS = {
     "MARSH": "Think of reeds growing in shallow standing water.",
     "NOTCH": "Think of a V-shaped mark in a wooden board.",
     "OXIDE": "Think of the chemical family that includes rust.",
+    "AZURE": "Contains Z as its second letter.",
+    "IVORY": "Begins with a vowel and ends in Y.",
+    "SEPIA": "Contains three vowels and ends in A.",
+    "MAUVE": "Contains consecutive A and U.",
+    "TAUPE": "Ends with the letters P and E.",
+    "LILAC": "Its first and third letters match.",
+    "EBONY": "Its middle letter is O.",
+    "BEIGE": "Its second and fifth letters match.",
+    "PEONY": "Contains consecutive E and O.",
+    "DAISY": "Its middle letter is I.",
+    "LOTUS": "Its fourth letter is U.",
+    "POPPY": "Contains three occurrences of P.",
 }
 
 DAILY_CLUES = {
@@ -1263,6 +1287,18 @@ DAILY_CLUES = {
     "MARSH": "Wet ground dominated by grasses.",
     "NOTCH": "A small cut or indentation in an edge.",
     "OXIDE": "A compound of oxygen and another element.",
+    "AZURE": "A bright blue resembling a clear sky.",
+    "IVORY": "A creamy off-white shade.",
+    "SEPIA": "A brown tint associated with old photographs.",
+    "MAUVE": "A muted pale purple shade.",
+    "TAUPE": "A grayish brown neutral color.",
+    "LILAC": "A fragrant flowering shrub or pale purple color.",
+    "EBONY": "A dark hardwood or nearly black shade.",
+    "BEIGE": "A light sandy neutral shade.",
+    "PEONY": "A garden flower with large layered blooms.",
+    "DAISY": "A flower often having white petals and a yellow center.",
+    "LOTUS": "An aquatic plant with prominent flowers.",
+    "POPPY": "A flowering plant often associated with remembrance.",
 }
 
 HINT_COSTS = (150, 300)
