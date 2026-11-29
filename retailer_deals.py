@@ -241,7 +241,11 @@ def ensure_retailer_deal_schema(connection):
 def seed_launch_editorial_picks(connection):
     """Publish a one-time, date-bounded batch from official 2026-11-29 sources."""
     seed_key = "launch_editorial_picks_2026_11_29_v1"
-    if connection.execute("SELECT 1 FROM retailer_schema_meta WHERE key=?", (seed_key,)).fetchone():
+    claim = connection.execute(
+        "INSERT INTO retailer_schema_meta (key,value,updated_at) VALUES (?,?,?) ON CONFLICT(key) DO NOTHING",
+        (seed_key, "seeding", utc_now()),
+    )
+    if claim.rowcount == 0:
         return 0
     checked = "2026-11-29"
     fredmeyer = "https://www.fredmeyer.com/weeklyad"
@@ -280,7 +284,7 @@ def seed_launch_editorial_picks(connection):
                 (utc_now(), utc_now(), "Manually checked against the official retailer promotion source on 2026-11-29.", item["category"], candidate_id),
             )
             published += 1
-    connection.execute("INSERT INTO retailer_schema_meta (key,value,updated_at) VALUES (?,?,?)", (seed_key, str(published), utc_now()))
+    connection.execute("UPDATE retailer_schema_meta SET value=?, updated_at=? WHERE key=?", (str(published), utc_now(), seed_key))
     connection.commit()
     return published
 
@@ -320,6 +324,15 @@ def _validate_official_destination(source_key, value, field):
 def publication_issues(candidate):
     """Return explicit evidence/restriction gaps that block publication."""
     issues = []
+    today = date.today()
+
+    def is_before_today(value):
+        if isinstance(value, datetime):
+            value = value.date()
+        elif not isinstance(value, date):
+            value = date.fromisoformat(str(value)[:10])
+        return value < today
+
     if not candidate["promotion_terms"]:
         issues.append("promotion terms are required")
     if not candidate["location_restrictions"]:
@@ -332,9 +345,9 @@ def publication_issues(candidate):
         issues.append("evidence scope is invalid")
     if not candidate["expires_on"] and not candidate["recheck_on"]:
         issues.append("an expiration or mandatory recheck date is required")
-    if candidate["expires_on"] and candidate["expires_on"] < date.today().isoformat():
+    if candidate["expires_on"] and is_before_today(candidate["expires_on"]):
         issues.append("the promotion is expired")
-    if candidate["recheck_on"] and candidate["recheck_on"] < date.today().isoformat():
+    if candidate["recheck_on"] and is_before_today(candidate["recheck_on"]):
         issues.append("the mandatory recheck date has passed")
     if candidate["link_scope"] == "individual-offer" and candidate["retailer_url"].rstrip("/") == candidate["source_url"].rstrip("/"):
         issues.append("an individual offer needs a distinct retailer destination")
