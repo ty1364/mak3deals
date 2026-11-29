@@ -619,13 +619,13 @@ def published_picks(connection, limit=None):
                WHERE c.status='published' AND (c.expires_on IS NULL OR c.expires_on >= ?)
                  AND (c.recheck_on IS NULL OR c.recheck_on >= ?)
                ORDER BY CASE
-                   WHEN c.title LIKE 'Walmart Black Friday%' THEN 0
-                   WHEN c.title LIKE '%50% off%' THEN 1
-                   WHEN c.title LIKE '%2 for $10%' THEN 2
+                   WHEN c.title LIKE ? THEN 0
+                   WHEN c.title LIKE ? THEN 1
+                   WHEN c.title LIKE ? THEN 2
                    ELSE 3 END,
                    c.expires_on IS NULL, c.expires_on ASC, c.published_at DESC, c.id DESC"""
     today = _database_date_parameter(connection, date.today())
-    values = [today, today]
+    values = [today, today, "Walmart Black Friday%", "%50% off%", "%2 for $10%"]
     if limit:
         query += " LIMIT ?"
         values.append(limit)

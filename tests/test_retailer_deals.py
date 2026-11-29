@@ -41,6 +41,10 @@ class RetailerDealWorkflowTests(unittest.TestCase):
         self.connection = sqlite3.connect(":memory:")
         self.connection.row_factory = sqlite3.Row
         ensure_retailer_deal_schema(self.connection)
+        # The production schema setup seeds current editorial picks once. These
+        # workflow tests need an isolated empty catalog for their own fixtures.
+        self.connection.execute("DELETE FROM retailer_deal_candidates")
+        self.connection.commit()
         self.feed_env = "MAK3DEALS_RETAILER_FEED_WALMART"
         self.old_feed = os.environ.pop(self.feed_env, None)
 
