@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Editorial standards and corrections · Mak3Deals{% endblock %}
+{% block meta %}<meta name="description" content="How Mak3Deals sources, dates, labels, reviews, and corrects product listings, coupons, and retailer promotions.">{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{{ url_for('static', filename='editorial.css', v='editorial-v1') }}">{% endblock %}
+{% block content %}
+<main class="editorial-wrap">
+  <a class="back-link" href="/guides">← Savings guides</a>
+  <p class="eyebrow">HOW OUR SHOPPING DESK WORKS</p>
+  <h1>Editorial standards</h1>
+  <p class="editorial-intro">Mak3Deals is a shopping research site. These standards explain what we need before we describe an offer, how we label commercial relationships, and how a reader can ask us to correct a listing.</p>
+
+  <section class="editorial-section">
+    <h2>What qualifies for a product deal</h2>
+    <p>A discounted product listing needs an identifiable item, a current price, a supported comparison price or explicit promotion, a direct retailer destination, and source information we are permitted to use. When an authorized feed supplies a product photo or product fields, we follow that source's usage terms. A public retailer page alone does not grant permission to copy its photography or full description.</p>
+    <p>If the source does not support a discount calculation, we do not invent a crossed-out price or savings percentage. Regular-price products, retailer-wide sale pages, printable coupons, digital offers, and individual product discounts are different things and are labeled separately.</p>
+  </section>
+
+  <section class="editorial-section">
+    <h2>Source, date, location, and terms</h2>
+    <p>When an offer is listed, we link to the source used and show the date it was checked. We include a stated end date when the source provides one. If eligibility depends on a store, membership, account, digital coupon, quantity, or fulfillment method, that condition belongs with the offer when known.</p>
+    <p>A check timestamp tells you when we looked; it is not a promise that the offer will remain available. Retailers control inventory, checkout totals, taxes, shipping, and redemption. Review the retailer's current terms and final order total before paying.</p>
+  </section>
+
+  <section class="editorial-section">
+    <h2>Editorial summaries and product feeds</h2>
+    <p>A retailer pick is an original short summary that links to a retailer's promotion page. It is not an individual product listing and does not claim a specific product price unless the source supports that claim. Product-feed listings are kept separate and use only fields and assets the feed or other agreement permits.</p>
+    <p>Automated checks can confirm that a source page responds, but a reachable page does not prove that a particular item is discounted. A source that is blocked, unavailable, or unclear is not treated as proof of a current deal. When no product discount meets our requirements, we show that no verified product discounts are active instead of inventing one.</p>
+  </section>
+
+  <section class="editorial-section">
+    <h2>Affiliate links and advertising</h2>
+    <p>Some links may earn Mak3Deals a commission if a reader makes a qualifying purchase, at no additional cost to the reader. We identify affiliate relationships only when an approved tracking relationship is actually attached. A paid ad, an affiliate link, an editorial retailer link-out, and a Mak3Deals house promotion are not interchangeable.</p>
+    <p>Our advertising and affiliate relationships do not change the retailer's price or guarantee that an offer is the best available. See our <a href="/affiliate-disclosure">affiliate disclosure</a> for more detail.</p>
+  </section>
+
+  <section class="editorial-section">
+    <h2>Corrections and stale listings</h2>
+    <p>If a price, end date, link, product detail, or condition looks wrong, send us the listing URL and what you observed through the <a href="/contact">contact page</a>. A screenshot or retailer source link can help us identify the issue; do not send account passwords or payment details.</p>
+    <p>We recheck reports against the retailer or authorized feed. We may update or remove a listing when the source no longer supports it. A reader report is not automatically treated as proof, and a retailer's current checkout remains the final authority on a purchase.</p>
+  </section>
+
+  <p class="editorial-reviewed">Standards reviewed November 28, 2026 · <a href="/guides">Browse practical shopping guides</a></p>
+</main>
+{% endblock %}

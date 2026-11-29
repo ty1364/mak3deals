@@ -535,6 +535,10 @@ def products():
 def guides():
     return render_template("guides.html", guides=GUIDES)
 
+@app.route("/editorial-standards")
+def editorial_standards():
+    return render_template("editorial-standards.html")
+
 @app.route("/guides/<slug>")
 def guide_detail(slug):
     guide = GUIDE_BY_SLUG.get(slug)
@@ -589,7 +593,16 @@ def robots():
 @app.route("/sitemap.xml")
 def sitemap():
     today = date.today().isoformat()
-    urls = ["https://mak3deals.com/"]
+    urls = [
+        "https://mak3deals.com/",
+        "https://mak3deals.com/about",
+        "https://mak3deals.com/contact",
+        "https://mak3deals.com/privacy",
+        "https://mak3deals.com/terms",
+        "https://mak3deals.com/affiliate-disclosure",
+        "https://mak3deals.com/editorial-standards",
+        "https://mak3deals.com/guides",
+    ]
     active_products = db().execute(
         "SELECT COUNT(*) FROM deals WHERE verified=1 AND deal_kind='product' "
         "AND status='active' AND (expires_on IS NULL OR expires_on >= ?)",
@@ -607,7 +620,14 @@ def sitemap():
     if published_picks(db()):
         urls.append("https://mak3deals.com/retailer-picks")
     urls.extend(f"https://mak3deals.com/guides/{guide['slug']}" for guide in GUIDES)
-    body = "".join(f"<url><loc>{url}</loc></url>" for url in urls)
+    guide_lastmod = {
+        f"https://mak3deals.com/guides/{guide['slug']}": guide["reviewed_on"]
+        for guide in GUIDES
+    }
+    body = "".join(
+        f"<url><loc>{url}</loc>{f'<lastmod>{guide_lastmod[url]}</lastmod>' if url in guide_lastmod else ''}</url>"
+        for url in urls
+    )
     return f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}</urlset>', 200, {"Content-Type": "application/xml; charset=utf-8"}
 
 @app.route("/compare/<product_key>")
