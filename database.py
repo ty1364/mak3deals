@@ -32,6 +32,10 @@ class CompatCursor:
         self._cursor = cursor
 
     @property
+    def rowcount(self):
+        return self._cursor.rowcount
+
+    @property
     def lastrowid(self):
         return getattr(self._cursor, "lastrowid", None)
 
