@@ -418,7 +418,8 @@ def _configured_feed_url(source_key):
 
 def _fetch_json_candidates(url):
     request = Request(url, headers={"User-Agent": "Mak3Deals-EditorialDiscovery/1.0 (+https://mak3deals.com/about)", "Accept": "application/json"})
-    with urlopen(request, timeout=45) as response:
+    # Bound feed waits too; the daily pass runs inside the web request worker.
+    with urlopen(request, timeout=8) as response:
         body = response.read()
     payload = json.loads(body.decode("utf-8"))
     if isinstance(payload, dict):
@@ -433,7 +434,8 @@ def _fetch_json_candidates(url):
 def _check_official_source(url):
     request = Request(url, headers={"User-Agent": "Mak3Deals-EditorialDiscovery/1.0 (+https://mak3deals.com/about)"}, method="HEAD")
     try:
-        with urlopen(request, timeout=30) as response:
+        # Keep the sequential source scan below the web worker's request timeout.
+        with urlopen(request, timeout=5) as response:
             return response.status, None
     except HTTPError as exc:
         return exc.code, str(exc)
