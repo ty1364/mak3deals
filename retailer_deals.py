@@ -149,6 +149,12 @@ def ensure_retailer_deal_schema(connection):
             published_at TEXT,
             affiliate_claimed INTEGER NOT NULL DEFAULT 0
         );
+        CREATE TABLE IF NOT EXISTS retailer_pick_clicks (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            candidate_id INTEGER NOT NULL,
+            clicked_at TEXT NOT NULL,
+            FOREIGN KEY(candidate_id) REFERENCES retailer_deal_candidates(id)
+        );
         CREATE INDEX IF NOT EXISTS idx_retailer_candidates_status_expiry
             ON retailer_deal_candidates (status, expires_on, merchant);
         CREATE INDEX IF NOT EXISTS idx_retailer_candidates_source
@@ -179,6 +185,7 @@ def ensure_retailer_deal_schema(connection):
         "recheck_on": "TEXT",
         "evidence_reference": "TEXT",
         "evidence_scope": "TEXT NOT NULL DEFAULT 'landing-page'",
+        "category": "TEXT NOT NULL DEFAULT 'Shopping'",
     }.items():
         if column not in candidate_columns and not getattr(connection, "is_postgres", False):
             connection.execute(f"ALTER TABLE retailer_deal_candidates ADD COLUMN {column} {definition}")
@@ -228,6 +235,54 @@ def ensure_retailer_deal_schema(connection):
         (SOURCE_BY_KEY["target"]["hold_reason"],),
     )
     connection.commit()
+    seed_launch_editorial_picks(connection)
+
+
+def seed_launch_editorial_picks(connection):
+    """Publish a one-time, date-bounded batch from official 2026-11-29 sources."""
+    seed_key = "launch_editorial_picks_2026_11_29_v1"
+    if connection.execute("SELECT 1 FROM retailer_schema_meta WHERE key=?", (seed_key,)).fetchone():
+        return 0
+    checked = "2026-11-29"
+    fredmeyer = "https://www.fredmeyer.com/weeklyad"
+    walmart = "https://www.walmart.com/help/article/event-support/193dff86be384db5a72eb3dbe2de1b47"
+    picks = [
+        {"source_key":"fred-meyer","title":"80% Lean Ground Beef · 1 lb","summary":"Fred Meyer’s current weekly ad lists 80% lean ground beef, 1 lb, for $4.99 through December 1. Check your selected store and the retailer page before traveling; local availability can vary.","category":"Groceries","terms":"$4.99, 1 lb; weekly ad dated November 27–December 1, 2026.","retail":fredmeyer},
+        {"source_key":"fred-meyer","title":"Heritage Farm Chicken Breasts or Bone-In Wings","summary":"The current Fred Meyer weekly ad lists Heritage Farm boneless chicken breasts or bone-in wings for $2.29 per lb through December 1. Check your selected store and availability.","category":"Groceries","terms":"$2.29/lb; Heritage Farm boneless breasts or bone-in wings; weekly ad dated November 27–December 1, 2026.","retail":fredmeyer},
+        {"source_key":"fred-meyer","title":"Bone-In Pork Back Ribs","summary":"Fred Meyer’s November 27–December 1 weekly ad lists bone-in pork back ribs for $2.99 per lb. Verify availability and details with your selected store.","category":"Groceries","terms":"$2.99/lb; bone-in; weekly ad dated November 27–December 1, 2026.","retail":fredmeyer},
+        {"source_key":"fred-meyer","title":"Kroger California Navel Oranges · 4 lb","summary":"The current Fred Meyer weekly ad lists a 4 lb bag of Kroger California navel oranges for $3.99 through December 1. Check the selected store for local availability.","category":"Groceries","terms":"$3.99, 4 lb; weekly ad dated November 27–December 1, 2026.","retail":fredmeyer},
+        {"source_key":"fred-meyer","title":"Medium Avocados","summary":"Medium avocados are listed at 88¢ each in Fred Meyer’s current weekly ad, dated November 27–December 1. Store availability may vary.","category":"Groceries","terms":"88¢ each; medium avocados; weekly ad dated November 27–December 1, 2026.","retail":fredmeyer},
+        {"source_key":"fred-meyer","title":"Select Holiday Gifting · 50% off","summary":"Fred Meyer’s current weekly ad lists 50% off select holiday gifting through December 1. Selection and local availability vary; see the retailer for eligible items and conditions.","category":"Seasonal","terms":"50% off select varieties; weekly ad dated November 27–December 1, 2026; eligible selection varies.","retail":fredmeyer},
+        {"source_key":"fred-meyer","title":"DiGiorno Pizza · 2 for $10 when you buy 2","summary":"Fred Meyer lists select DiGiorno pizzas, 14.14–30.3 oz, at 2 for $10 when you buy 2 through December 1. Verify eligible varieties and store availability.","category":"Groceries","terms":"2 for $10 when buying 2; select varieties, 14.14–30.3 oz; weekly ad dated November 27–December 1, 2026.","retail":fredmeyer},
+        {"source_key":"fred-meyer","title":"Select Hershey’s or Mars Candy · 1.1–2 oz","summary":"The current Fred Meyer weekly ad lists select Hershey’s or Mars candy, 1.1–2 oz, for $1 through December 1. Check eligible varieties and local stock.","category":"Groceries","terms":"$1; select varieties, 1.1–2 oz; weekly ad dated November 27–December 1, 2026.","retail":fredmeyer},
+        {"source_key":"fred-meyer","title":"Kroger Butter · Select 2-Pack","summary":"Fred Meyer’s weekly ad lists select Kroger butter 2-packs, 16 oz, for $4.99 through December 1. Verify eligible varieties and availability at your selected store.","category":"Groceries","terms":"$4.99; select varieties, 2-pack, 16 oz; weekly ad dated November 27–December 1, 2026.","retail":fredmeyer},
+        {"source_key":"fred-meyer","title":"Evergreen Door Swag · 24 in.","summary":"The Fred Meyer weekly ad lists a 24-inch evergreen door swag for $12.99 through December 1. Check the retailer page for local inventory.","category":"Home & Seasonal","terms":"$12.99; 24-inch evergreen door swag; weekly ad dated November 27–December 1, 2026.","retail":fredmeyer},
+        {"source_key":"walmart","title":"Walmart Black Friday Deals Event · Ends Nov. 29","summary":"Walmart’s official event page says its second 2026 Black Friday event runs November 23–29. Items are limited quantity while supplies last; some are online-only or may not be available in-store, with no rain checks and quantity limits. Open Walmart’s current event page to see live offers.","category":"Black Friday Event","terms":"Event runs November 23–29, 2026; limited quantities while supplies last; no rain checks; some items may be unavailable in-store; quantity limits apply.","retail":"https://www.walmart.com/shop/deals/shop-advertised-deals","source":walmart},
+    ]
+    published = 0
+    for item in picks:
+        source_url = item.get("source", fredmeyer)
+        payload = {
+            "source_key":item["source_key"], "title":item["title"], "summary":item["summary"],
+            "source_url":source_url, "retailer_url":item["retail"], "checked_on":checked,
+            "promotion_terms":item["terms"], "expires_on":"2026-12-01" if item["source_key"] == "fred-meyer" else "2026-11-29",
+            "recheck_on":"2026-12-01" if item["source_key"] == "fred-meyer" else "2026-11-29",
+            "evidence_reference":source_url, "evidence_scope":"weekly-ad" if item["source_key"] == "fred-meyer" else "digital-promotion",
+            "location_restrictions":"U.S. retailer; Fred Meyer offer availability and selection vary by selected store." if item["source_key"] == "fred-meyer" else "U.S. Walmart event; online and in-store availability differs by item and location.",
+            "membership_restrictions":"See retailer page for item eligibility, any digital coupon, membership, and checkout requirements.",
+            "link_scope":"weekly-ad" if item["source_key"] == "fred-meyer" else "digital-promotion",
+        }
+        candidate_id, _ = upsert_candidate(connection, payload, checked_on=checked)
+        row = connection.execute("SELECT * FROM retailer_deal_candidates WHERE id=?", (candidate_id,)).fetchone()
+        if row and not publication_issues(row):
+            connection.execute(
+                "UPDATE retailer_deal_candidates SET status='published', reviewed_at=?, published_at=?, review_note=?, affiliate_claimed=0, category=? WHERE id=?",
+                (utc_now(), utc_now(), "Manually checked against the official retailer promotion source on 2026-11-29.", item["category"], candidate_id),
+            )
+            published += 1
+    connection.execute("INSERT INTO retailer_schema_meta (key,value,updated_at) VALUES (?,?,?)", (seed_key, str(published), utc_now()))
+    connection.commit()
+    return published
 
 
 def _date_value(value, field, allow_blank=True):
@@ -550,7 +605,12 @@ def published_picks(connection, limit=None):
                JOIN retailer_sources s ON s.source_key=c.source_key AND s.enabled=1
                WHERE c.status='published' AND (c.expires_on IS NULL OR c.expires_on >= ?)
                  AND (c.recheck_on IS NULL OR c.recheck_on >= ?)
-               ORDER BY c.expires_on IS NULL, c.expires_on ASC, c.published_at DESC, c.id DESC"""
+               ORDER BY CASE
+                   WHEN c.title LIKE 'Walmart Black Friday%' THEN 0
+                   WHEN c.title LIKE '%50% off%' THEN 1
+                   WHEN c.title LIKE '%2 for $10%' THEN 2
+                   ELSE 3 END,
+                   c.expires_on IS NULL, c.expires_on ASC, c.published_at DESC, c.id DESC"""
     today = _database_date_parameter(connection, date.today())
     values = [today, today]
     if limit:
@@ -569,4 +629,5 @@ def status_snapshot(connection):
         "latest_run": dict(latest) if latest else None,
         "counts": {row["status"]: row["count"] for row in counts},
         "sources": [dict(row) for row in sources],
+        "retailer_pick_clicks": connection.execute("SELECT COUNT(*) FROM retailer_pick_clicks").fetchone()[0],
     }

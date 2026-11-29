@@ -510,7 +510,7 @@ def home():
         "AND (expires_on IS NULL OR expires_on >= ?) ORDER BY expires_on ASC LIMIT 4",
         (date.today().isoformat(),),
     ).fetchall()
-    return render_template("index.html", deals=deals, regular_products=regular_products, homepage_coupons=homepage_coupons, retailer_picks=published_picks(db(), limit=4), cities=cities, categories=categories, selected_city=city, selected_category=category, selected_sort=sort, sort_options=SORT_OPTIONS, search=search, comparison_counts=comparison_counts)
+    return render_template("index.html", deals=deals, regular_products=regular_products, homepage_coupons=homepage_coupons, retailer_picks=published_picks(db(), limit=8), cities=cities, categories=categories, selected_city=city, selected_category=category, selected_sort=sort, sort_options=SORT_OPTIONS, search=search, comparison_counts=comparison_counts)
 
 @app.route("/products")
 def products():
@@ -655,6 +655,21 @@ def retailer_picks_page():
     response = app.make_response(render_template("retailer-picks.html", picks=picks))
     if not picks:
         response.headers["X-Robots-Tag"] = "noindex, follow"
+    return response
+
+@app.route("/retailer-pick/<int:candidate_id>/click")
+def retailer_pick_click(candidate_id):
+    # Only currently published, non-expired editorial picks can redirect.
+    pick = next((row for row in published_picks(db()) if row["id"] == candidate_id), None)
+    if not pick:
+        abort(404)
+    db().execute(
+        "INSERT INTO retailer_pick_clicks (candidate_id, clicked_at) VALUES (?, ?)",
+        (candidate_id, datetime.now(timezone.utc).replace(microsecond=0).isoformat()),
+    )
+    db().commit()
+    response = redirect(pick["retailer_url"], code=302)
+    response.headers["Cache-Control"] = "no-store"
     return response
 
 @app.route("/api/coupons")
