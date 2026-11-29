@@ -70,6 +70,17 @@ def utc_now():
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
+def _database_date_parameter(connection, value):
+    """Bind date comparisons with the type expected by each database."""
+    if isinstance(value, datetime):
+        value = value.date()
+    elif not isinstance(value, date):
+        value = date.fromisoformat(str(value)[:10])
+    if getattr(connection, "is_postgres", False):
+        return value
+    return value.isoformat()
+
+
 def ensure_retailer_deal_schema(connection):
     if not getattr(connection, "is_postgres", False):
         connection.executescript(
@@ -381,7 +392,7 @@ def upsert_candidate(connection, payload, checked_on=None):
 
 
 def expire_candidates(connection, today=None):
-    today = today or date.today().isoformat()
+    today = _database_date_parameter(connection, today or date.today())
     cursor = connection.execute(
         "UPDATE retailer_deal_candidates SET status='expired', published_at=NULL WHERE status IN ('candidate','approved','published') AND expires_on IS NOT NULL AND expires_on < ?",
         (today,),
@@ -538,7 +549,8 @@ def published_picks(connection, limit=None):
                WHERE c.status='published' AND (c.expires_on IS NULL OR c.expires_on >= ?)
                  AND (c.recheck_on IS NULL OR c.recheck_on >= ?)
                ORDER BY c.expires_on IS NULL, c.expires_on ASC, c.published_at DESC, c.id DESC"""
-    values = [date.today().isoformat(), date.today().isoformat()]
+    today = _database_date_parameter(connection, date.today())
+    values = [today, today]
     if limit:
         query += " LIMIT ?"
         values.append(limit)
