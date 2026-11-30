@@ -156,6 +156,18 @@ DAILY_WORDS = [
     "DAISY",
     "LOTUS",
     "POPPY",
+    "ABYSS",
+    "ADAPT",
+    "ALIBI",
+    "AMBLE",
+    "ANKLE",
+    "AROMA",
+    "ATTIC",
+    "AVERT",
+    "BRISK",
+    "CAMEO",
+    "CLEFT",
+    "DWELL",
 ]
 
 DAILY_HINTS = {
@@ -750,6 +762,18 @@ DAILY_HINTS = {
     "DAISY": "Its middle letter is I.",
     "LOTUS": "Its fourth letter is U.",
     "POPPY": "Contains three occurrences of P.",
+    "ABYSS": "Ends with two consecutive S letters.",
+    "ADAPT": "Its first and third letters are A.",
+    "ALIBI": "Ends with I and has another I in position three.",
+    "AMBLE": "Begins with A followed by M.",
+    "ANKLE": "Its third letter is K.",
+    "AROMA": "Begins and ends with A.",
+    "ATTIC": "Contains consecutive T letters.",
+    "AVERT": "Its second letter is V.",
+    "BRISK": "Ends in S followed by K.",
+    "CAMEO": "Ends with consecutive E and O.",
+    "CLEFT": "Its second letter is L and fourth is F.",
+    "DWELL": "Ends with two L letters.",
 }
 
 DAILY_CLUES = {
@@ -1299,6 +1323,18 @@ DAILY_CLUES = {
     "DAISY": "A flower often having white petals and a yellow center.",
     "LOTUS": "An aquatic plant with prominent flowers.",
     "POPPY": "A flowering plant often associated with remembrance.",
+    "ABYSS": "A seemingly bottomless chasm.",
+    "ADAPT": "Adjust to a changed situation.",
+    "ALIBI": "Evidence that someone was elsewhere.",
+    "AMBLE": "Walk at an easy, unhurried pace.",
+    "ANKLE": "Joint connecting the foot and lower leg.",
+    "AROMA": "A distinctive, often pleasant smell.",
+    "ATTIC": "Space immediately beneath a roof.",
+    "AVERT": "Prevent an undesirable event.",
+    "BRISK": "Quick and energetic in movement.",
+    "CAMEO": "A brief appearance by a notable performer.",
+    "CLEFT": "A split or narrow opening.",
+    "DWELL": "Live in a particular place.",
 }
 
 HINT_COSTS = (150, 300)
