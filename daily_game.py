@@ -168,6 +168,17 @@ DAILY_WORDS = [
     "CAMEO",
     "CLEFT",
     "DWELL",
+    "ATOLL",
+    "GULCH",
+    "KNOLL",
+    "LEDGE",
+    "LOESS",
+    "SHOAL",
+    "SCREE",
+    "TALUS",
+    "VALES",
+    "BUTTE",
+    "KARST",
 ]
 
 DAILY_HINTS = {
@@ -774,6 +785,17 @@ DAILY_HINTS = {
     "CAMEO": "Ends with consecutive E and O.",
     "CLEFT": "Its second letter is L and fourth is F.",
     "DWELL": "Ends with two L letters.",
+    "ATOLL": "Ring-shaped coral island.",
+    "GULCH": "Deep narrow ravine.",
+    "KNOLL": "Small rounded hill.",
+    "LEDGE": "Narrow shelf projecting from rock.",
+    "LOESS": "Wind-deposited fine sediment.",
+    "SHOAL": "Shallow area in a body of water.",
+    "SCREE": "Loose stones on a mountain slope.",
+    "TALUS": "Accumulated rock fragments at a cliff base.",
+    "VALES": "Valleys, especially in poetic usage.",
+    "BUTTE": "Isolated steep-sided hill with a flat top.",
+    "KARST": "Terrain formed by dissolving soluble rock.",
 }
 
 DAILY_CLUES = {
@@ -1335,6 +1357,17 @@ DAILY_CLUES = {
     "CAMEO": "A brief appearance by a notable performer.",
     "CLEFT": "A split or narrow opening.",
     "DWELL": "Live in a particular place.",
+    "ATOLL": "A lagoon may sit at its center.",
+    "GULCH": "Water erosion can carve this landform.",
+    "KNOLL": "A modest rise in a grassy landscape.",
+    "LEDGE": "A climber might stand on one.",
+    "LOESS": "A geological deposit rich in silt.",
+    "SHOAL": "Boats may run aground here.",
+    "SCREE": "Hikers may find this unstable underfoot.",
+    "TALUS": "A slope deposit formed by falling debris.",
+    "VALES": "Low areas between hills.",
+    "BUTTE": "A landform of the American Southwest.",
+    "KARST": "Often contains caves and sinkholes.",
 }
 
 HINT_COSTS = (150, 300)
