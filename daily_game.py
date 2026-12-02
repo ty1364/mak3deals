@@ -179,6 +179,11 @@ DAILY_WORDS = [
     "VALES",
     "BUTTE",
     "KARST",
+    "AVIAN",
+    "COATI",
+    "EGRET",
+    "QUAIL",
+    "TAPIR",
 ]
 
 DAILY_HINTS = {
@@ -796,6 +801,11 @@ DAILY_HINTS = {
     "VALES": "Valleys, especially in poetic usage.",
     "BUTTE": "Isolated steep-sided hill with a flat top.",
     "KARST": "Terrain formed by dissolving soluble rock.",
+    "AVIAN": "Relating to birds.",
+    "COATI": "Long-snouted relative of raccoons.",
+    "EGRET": "Slender wading bird.",
+    "QUAIL": "Small ground-dwelling game bird.",
+    "TAPIR": "Hoofed mammal with a flexible snout.",
 }
 
 DAILY_CLUES = {
@@ -1368,6 +1378,11 @@ DAILY_CLUES = {
     "VALES": "Low areas between hills.",
     "BUTTE": "A landform of the American Southwest.",
     "KARST": "Often contains caves and sinkholes.",
+    "AVIAN": "A term used for feathered animals.",
+    "COATI": "A ring-tailed mammal of the Americas.",
+    "EGRET": "Often seen standing in shallow water.",
+    "QUAIL": "Often travels in a covey.",
+    "TAPIR": "Resembles a pig but is related to horses.",
 }
 
 HINT_COSTS = (150, 300)
