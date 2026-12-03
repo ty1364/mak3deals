@@ -184,6 +184,17 @@ DAILY_WORDS = [
     "EGRET",
     "QUAIL",
     "TAPIR",
+    "AORTA",
+    "AXIOM",
+    "CILIA",
+    "FEMUR",
+    "IONIC",
+    "LUNAR",
+    "MITES",
+    "NEONS",
+    "OVARY",
+    "RADON",
+    "SPORE",
 ]
 
 DAILY_HINTS = {
@@ -806,6 +817,17 @@ DAILY_HINTS = {
     "EGRET": "Slender wading bird.",
     "QUAIL": "Small ground-dwelling game bird.",
     "TAPIR": "Hoofed mammal with a flexible snout.",
+    "AORTA": "Major artery leaving the heart.",
+    "AXIOM": "A statement accepted as a starting principle.",
+    "CILIA": "Tiny hairlike structures on cells.",
+    "FEMUR": "The thigh bone.",
+    "IONIC": "Relating to electrically charged atoms.",
+    "LUNAR": "Relating to the moon.",
+    "MITES": "Very small arachnids.",
+    "NEONS": "Bright gas-discharge lights, informally.",
+    "OVARY": "Organ that produces egg cells.",
+    "RADON": "Naturally occurring radioactive gas.",
+    "SPORE": "Reproductive cell of certain organisms.",
 }
 
 DAILY_CLUES = {
@@ -1383,6 +1405,17 @@ DAILY_CLUES = {
     "EGRET": "Often seen standing in shallow water.",
     "QUAIL": "Often travels in a covey.",
     "TAPIR": "Resembles a pig but is related to horses.",
+    "AORTA": "Carries blood from the left ventricle.",
+    "AXIOM": "A foundational assumption in mathematics.",
+    "CILIA": "They can move fluid along a cell surface.",
+    "FEMUR": "The longest bone in the human body.",
+    "IONIC": "Describes a bond involving electron transfer.",
+    "LUNAR": "Describes a calendar based on moon phases.",
+    "MITES": "Some species live in household dust.",
+    "NEONS": "Colorful illuminated signs may use these.",
+    "OVARY": "In flowering plants it can develop into fruit.",
+    "RADON": "Homes can be tested for this invisible gas.",
+    "SPORE": "Fungi can spread using this structure.",
 }
 
 HINT_COSTS = (150, 300)
