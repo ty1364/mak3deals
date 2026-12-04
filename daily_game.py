@@ -195,6 +195,7 @@ DAILY_WORDS = [
     "OVARY",
     "RADON",
     "SPORE",
+    "PROSE", "VERSE", "RHYME", "NOVEL", "ESSAY", "IDIOM", "GENRE", "HAIKU", "OCTET", "SONGS",
 ]
 
 DAILY_HINTS = {
@@ -828,6 +829,16 @@ DAILY_HINTS = {
     "OVARY": "Organ that produces egg cells.",
     "RADON": "Naturally occurring radioactive gas.",
     "SPORE": "Reproductive cell of certain organisms.",
+    "PROSE": "Ordinary written language.",
+    "VERSE": "A line or section of poetry.",
+    "RHYME": "Similarity of ending sounds.",
+    "NOVEL": "A long fictional narrative.",
+    "ESSAY": "A short nonfiction composition.",
+    "IDIOM": "An expression with a figurative meaning.",
+    "GENRE": "A category of artistic work.",
+    "HAIKU": "A short Japanese poetic form.",
+    "OCTET": "A group of eight.",
+    "SONGS": "Musical compositions with words.",
 }
 
 DAILY_CLUES = {
@@ -1416,6 +1427,16 @@ DAILY_CLUES = {
     "OVARY": "In flowering plants it can develop into fruit.",
     "RADON": "Homes can be tested for this invisible gas.",
     "SPORE": "Fungi can spread using this structure.",
+    "PROSE": "Unlike verse, it need not follow a meter.",
+    "VERSE": "A song may have several before its chorus.",
+    "RHYME": "Cat and hat demonstrate this.",
+    "NOVEL": "Usually divided into chapters.",
+    "ESSAY": "Students may write one to defend an argument.",
+    "IDIOM": "Breaking the ice is an example.",
+    "GENRE": "Mystery and romance are examples.",
+    "HAIKU": "English examples often use a five-seven-five pattern.",
+    "OCTET": "May describe a musical ensemble.",
+    "SONGS": "A choir may perform several.",
 }
 
 HINT_COSTS = (150, 300)
