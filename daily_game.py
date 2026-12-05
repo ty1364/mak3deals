@@ -196,6 +196,18 @@ DAILY_WORDS = [
     "RADON",
     "SPORE",
     "PROSE", "VERSE", "RHYME", "NOVEL", "ESSAY", "IDIOM", "GENRE", "HAIKU", "OCTET", "SONGS",
+    "KEFIR",
+    "PANKO",
+    "TAFFY",
+    "MOCHI",
+    "AIOLI",
+    "SUSHI",
+    "PILAF",
+    "CREPE",
+    "TORTE",
+    "GUMBO",
+    "SATAY",
+    "CHARD",
 ]
 
 DAILY_HINTS = {
@@ -839,6 +851,18 @@ DAILY_HINTS = {
     "HAIKU": "A short Japanese poetic form.",
     "OCTET": "A group of eight.",
     "SONGS": "Musical compositions with words.",
+    "KEFIR": "A fermented dairy drink.",
+    "PANKO": "Japanese-style breadcrumbs.",
+    "TAFFY": "A chewy candy made by pulling cooked sugar.",
+    "MOCHI": "A Japanese food made from glutinous rice.",
+    "AIOLI": "A garlic-flavored sauce.",
+    "SUSHI": "A Japanese dish based on seasoned rice.",
+    "PILAF": "A dish of seasoned rice cooked in broth.",
+    "CREPE": "A very thin pancake.",
+    "TORTE": "A rich cake often made with ground nuts.",
+    "GUMBO": "A Louisiana stew.",
+    "SATAY": "Seasoned meat grilled on skewers.",
+    "CHARD": "A leafy vegetable related to beets.",
 }
 
 DAILY_CLUES = {
@@ -1437,6 +1461,18 @@ DAILY_CLUES = {
     "HAIKU": "English examples often use a five-seven-five pattern.",
     "OCTET": "May describe a musical ensemble.",
     "SONGS": "A choir may perform several.",
+    "KEFIR": "This tangy drink is made with cultures.",
+    "PANKO": "Often used for a crisp coating on fried food.",
+    "TAFFY": "Saltwater is a famous variety.",
+    "MOCHI": "This chewy treat can surround ice cream.",
+    "AIOLI": "Often served as a dip for fries.",
+    "SUSHI": "Nigiri and maki are varieties.",
+    "PILAF": "The grains are often toasted before simmering.",
+    "CREPE": "This French favorite can be folded around sweet or savory fillings.",
+    "TORTE": "The Sachertorte is a famous example.",
+    "GUMBO": "Often thickened with roux or okra.",
+    "SATAY": "Often served with peanut sauce in Southeast Asia.",
+    "CHARD": "Its stalks may be brightly colored.",
 }
 
 HINT_COSTS = (150, 300)
