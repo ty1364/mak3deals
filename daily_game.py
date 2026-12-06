@@ -208,6 +208,13 @@ DAILY_WORDS = [
     "GUMBO",
     "SATAY",
     "CHARD",
+    "ADOBE",
+    "BALSA",
+    "PUMAS",
+    "SABLE",
+    "BURLS",
+    "REEDS",
+    "SEDGE",
 ]
 
 DAILY_HINTS = {
@@ -863,6 +870,13 @@ DAILY_HINTS = {
     "GUMBO": "A Louisiana stew.",
     "SATAY": "Seasoned meat grilled on skewers.",
     "CHARD": "A leafy vegetable related to beets.",
+    "ADOBE": "Sun-dried building material.",
+    "BALSA": "Very lightweight wood.",
+    "PUMAS": "Large American wild cats.",
+    "SABLE": "A small mammal prized historically for its fur.",
+    "BURLS": "Rounded growths on tree trunks.",
+    "REEDS": "Tall grasslike wetland plants.",
+    "SEDGE": "Grasslike plant common in wetlands.",
 }
 
 DAILY_CLUES = {
@@ -1473,6 +1487,13 @@ DAILY_CLUES = {
     "GUMBO": "Often thickened with roux or okra.",
     "SATAY": "Often served with peanut sauce in Southeast Asia.",
     "CHARD": "Its stalks may be brightly colored.",
+    "ADOBE": "Traditional earthen bricks in arid regions.",
+    "BALSA": "Often used to build model aircraft.",
+    "PUMAS": "Also called cougars.",
+    "SABLE": "A member of the marten family.",
+    "BURLS": "Woodworkers prize their unusual grain.",
+    "REEDS": "Some are used in musical instruments.",
+    "SEDGE": "Often has triangular stems.",
 }
 
 HINT_COSTS = (150, 300)
