@@ -215,6 +215,17 @@ DAILY_WORDS = [
     "BURLS",
     "REEDS",
     "SEDGE",
+    "ABACI",
+    "CALYX",
+    "DOLLY",
+    "FOLIO",
+    "GAVEL",
+    "HOVEL",
+    "JIBES",
+    "LITHE",
+    "MIRTH",
+    "NADIR",
+    "QUERN",
 ]
 
 DAILY_HINTS = {
@@ -877,6 +888,17 @@ DAILY_HINTS = {
     "BURLS": "Rounded growths on tree trunks.",
     "REEDS": "Tall grasslike wetland plants.",
     "SEDGE": "Grasslike plant common in wetlands.",
+    "ABACI": "Used for arithmetic before electronic calculators.",
+    "CALYX": "Protects a developing flower bud.",
+    "DOLLY": "Useful for transporting heavy boxes.",
+    "FOLIO": "Often associated with old manuscripts.",
+    "GAVEL": "Used to call a meeting to order.",
+    "HOVEL": "A humble shelter in literature.",
+    "JIBES": "Often delivered sarcastically.",
+    "LITHE": "A dancer might be described this way.",
+    "MIRTH": "A cheerful reaction to a joke.",
+    "NADIR": "Opposite of a zenith.",
+    "QUERN": "An ancient tool for making flour.",
 }
 
 DAILY_CLUES = {
@@ -1494,6 +1516,17 @@ DAILY_CLUES = {
     "BURLS": "Woodworkers prize their unusual grain.",
     "REEDS": "Some are used in musical instruments.",
     "SEDGE": "Often has triangular stems.",
+    "ABACI": "Counting frames with movable beads.",
+    "CALYX": "Outer whorl of a flower.",
+    "DOLLY": "Small wheeled platform for moving objects.",
+    "FOLIO": "A sheet folded once or a large book format.",
+    "GAVEL": "Small ceremonial hammer.",
+    "HOVEL": "Small, poorly maintained dwelling.",
+    "JIBES": "Mocking remarks.",
+    "LITHE": "Flexible and graceful in movement.",
+    "MIRTH": "Amusement expressed through laughter.",
+    "NADIR": "Lowest point of something.",
+    "QUERN": "Hand-operated grain grinding stone.",
 }
 
 HINT_COSTS = (150, 300)
