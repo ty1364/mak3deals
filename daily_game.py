@@ -226,6 +226,11 @@ DAILY_WORDS = [
     "MIRTH",
     "NADIR",
     "QUERN",
+    "ABODE",
+    "BIGHT",
+    "EASEL",
+    "GABLE",
+    "NEWEL",
 ]
 
 DAILY_HINTS = {
@@ -899,6 +904,11 @@ DAILY_HINTS = {
     "MIRTH": "A cheerful reaction to a joke.",
     "NADIR": "Opposite of a zenith.",
     "QUERN": "An ancient tool for making flour.",
+    "ABODE": "Think of a formal synonym for home.",
+    "BIGHT": "Think of a shallow coastal indentation.",
+    "EASEL": "Think of a tripod in a painting studio.",
+    "GABLE": "Think of the end wall of a house.",
+    "NEWEL": "Think of the upright at the foot of stairs.",
 }
 
 DAILY_CLUES = {
@@ -1527,6 +1537,11 @@ DAILY_CLUES = {
     "MIRTH": "Amusement expressed through laughter.",
     "NADIR": "Lowest point of something.",
     "QUERN": "Hand-operated grain grinding stone.",
+    "ABODE": "Place where someone lives.",
+    "BIGHT": "Broad bend in a coastline.",
+    "EASEL": "Stand supporting an artist's canvas.",
+    "GABLE": "Triangular wall beneath a pitched roof.",
+    "NEWEL": "Post supporting a staircase handrail.",
 }
 
 HINT_COSTS = (150, 300)
