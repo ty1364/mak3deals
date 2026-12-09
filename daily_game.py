@@ -231,6 +231,9 @@ DAILY_WORDS = [
     "EASEL",
     "GABLE",
     "NEWEL",
+    "CHOCK",
+    "SPALL",
+    "SWARF",
 ]
 
 DAILY_HINTS = {
@@ -909,6 +912,9 @@ DAILY_HINTS = {
     "EASEL": "Think of a tripod in a painting studio.",
     "GABLE": "Think of the end wall of a house.",
     "NEWEL": "Think of the upright at the foot of stairs.",
+    "CHOCK": "Placed against an aircraft wheel.",
+    "SPALL": "May result from impact or surface fatigue.",
+    "SWARF": "Collected after cutting metal.",
 }
 
 DAILY_CLUES = {
@@ -1542,6 +1548,9 @@ DAILY_CLUES = {
     "EASEL": "Stand supporting an artist's canvas.",
     "GABLE": "Triangular wall beneath a pitched roof.",
     "NEWEL": "Post supporting a staircase handrail.",
+    "CHOCK": "Wedge that prevents movement.",
+    "SPALL": "Fragment broken from a surface.",
+    "SWARF": "Waste chips from machining.",
 }
 
 HINT_COSTS = (150, 300)
