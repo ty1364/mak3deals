@@ -234,6 +234,15 @@ DAILY_WORDS = [
     "CHOCK",
     "SPALL",
     "SWARF",
+    "NACRE",
+    "SILEX",
+    "FIRTH",
+    "DULSE",
+    "WRACK",
+    "SKARN",
+    "TUFAS",
+    "RILLE",
+    "ESKER",
 ]
 
 DAILY_HINTS = {
@@ -915,6 +924,15 @@ DAILY_HINTS = {
     "CHOCK": "Placed against an aircraft wheel.",
     "SPALL": "May result from impact or surface fatigue.",
     "SWARF": "Collected after cutting metal.",
+    "NACRE": "Often called mother-of-pearl.",
+    "SILEX": "An old term associated with flint.",
+    "FIRTH": "Common in Scottish place names.",
+    "DULSE": "Often dried for use as a salty snack.",
+    "WRACK": "May accumulate along the high-tide line.",
+    "SKARN": "Often associated with mineral deposits.",
+    "TUFAS": "Can form around mineral-rich springs.",
+    "RILLE": "Some resemble collapsed lava channels.",
+    "ESKER": "Deposited by meltwater flowing beneath ice.",
 }
 
 DAILY_CLUES = {
@@ -1551,6 +1569,15 @@ DAILY_CLUES = {
     "CHOCK": "Wedge that prevents movement.",
     "SPALL": "Fragment broken from a surface.",
     "SWARF": "Waste chips from machining.",
+    "NACRE": "Iridescent lining inside some shells.",
+    "SILEX": "Hard silica-rich stone.",
+    "FIRTH": "Long coastal inlet.",
+    "DULSE": "Edible reddish seaweed.",
+    "WRACK": "Seaweed washed onto shore.",
+    "SKARN": "Rock formed by chemical alteration near magma.",
+    "TUFAS": "Porous limestone deposits.",
+    "RILLE": "Long narrow groove on the Moon.",
+    "ESKER": "Winding ridge of glacial sediment.",
 }
 
 HINT_COSTS = (150, 300)
