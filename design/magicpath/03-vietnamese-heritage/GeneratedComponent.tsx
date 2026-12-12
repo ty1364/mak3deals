@@ -173,7 +173,7 @@ export const GeneratedComponent = () => {
             fontFamily: T.serif ? 'Georgia,serif' : 'Arial,sans-serif'
           }}>{only ? 'Saved products' : cat === 'All products' ? 'Discover our first collection' : cat}</h2><span style={{
             color: '#666'
-          }}>{items.length} products · Proposed US prices</span></div><select aria-label="Sort" value={sort} onChange={e => S(e.target.value)} style={{
+          }}>{items.length} products</span></div><select aria-label="Sort" value={sort} onChange={e => S(e.target.value)} style={{
           background: 'white',
           padding: 10,
           border: '1px solid #ccc'
@@ -277,7 +277,7 @@ export const GeneratedComponent = () => {
           width: '100%',
           height: 220,
           objectFit: 'contain'
-        }} /><h2>{P[detail][0]} {P[detail][1]}</h2><h3>${P[detail][2].toFixed(2)}</h3><p>Proposed price. This item is unavailable until supplier and import review is complete.</p><p><a href={sourcingReferences[detail]} target="_blank" rel="noreferrer" style={{
+        }} /><h2>{P[detail][0]} {P[detail][1]}</h2><h3>${P[detail][2].toFixed(2)}</h3><p>This product is coming soon.</p><p><a href={sourcingReferences[detail]} target="_blank" rel="noreferrer" style={{
             color: T.accent,
             textDecoration: 'underline'
           }}>Vietnamese sourcing reference (design review)</a></p><button disabled>Not available yet</button></div></div>}</div>;

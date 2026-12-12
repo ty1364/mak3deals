@@ -34,3 +34,7 @@ The TSX files are exact component source snapshots of the updated MagicPath revi
 6. Return for visual and technical approval; no merge/deploy or live payments, customer orders, supplier purchases, or customer messages.
 
 All three MagicPath builds completed. No Flask regression results were obtained for these design-only files. Commercial readiness (including licensing, import compliance, shipping rates, image rights and supplier validation) is outstanding. Original private messages and screenshots are intentionally excluded from this public repository.
+
+## Founder-approved pricing copy correction
+
+Customer-facing pages and product detail overlays must not display 'Proposed US prices', 'Proposed price', or equivalent internal pricing terminology. Display the numeric USD retail prices normally; keep proposed pricing and cost assumptions in internal documentation/admin only. Preserve staging notices and disabled purchase controls until authorized. Apply the same wording rule when porting to Flask, including removal of the old 'proposed retail' label and 'Proposed USD prices' text.
