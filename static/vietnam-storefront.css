@@ -246,15 +246,28 @@ body.vn-marketplace-page .site-main {
 .market-footer-brand { color: var(--market-ink); font: 700 16px "Space Grotesk", sans-serif; letter-spacing: -.06em; text-decoration: none; }
 .market-footer-preview { margin-left: auto; }
 .market-visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-.market-detail { position: fixed; width: min(430px, calc(100% - 28px)); max-height: min(90vh, 760px); padding: 22px; border: 1px solid var(--market-line); border-radius: 9px; background: white; color: var(--market-ink); box-shadow: 0 20px 70px #101a2b40; }
-.market-detail::backdrop { background: #17223680; }
-.market-detail-close { position: absolute; top: 9px; right: 12px; width: 34px; height: 34px; border: 1px solid var(--market-line); border-radius: 50%; background: white; color: var(--market-ink); font-size: 22px; cursor: pointer; }
-.market-detail-image { height: 215px; display: grid; place-items: center; margin-bottom: 14px; background: #faf8f6; }
-.market-detail-image img { max-width: 100%; max-height: 100%; object-fit: contain; }
-.market-detail h2 { margin-top: 5px; padding-right: 25px; font: 600 21px/1.2 "Space Grotesk", sans-serif; }
-.market-detail > .market-price { margin: 8px 0; }
-.market-detail-status { margin: 10px 0 14px; color: #725131; font-size: 12px; }
-.market-detail > .market-button { width: 100%; }
+.market-detail { position: fixed; inset: 0; margin: auto; width: min(860px, calc(100% - 28px)); max-width: none; max-height: min(90vh, 760px); max-height: min(90dvh, 760px); overflow: auto; overscroll-behavior: contain; padding: 52px 26px 26px; border: 1px solid var(--market-line); border-radius: 14px; background: white; color: var(--market-ink); box-shadow: 0 20px 70px #101a2b55; }
+.market-detail:not([open]) { display: none; }
+.market-detail::backdrop { background: #101827b8; backdrop-filter: blur(3px); }
+body.market-detail-open { overflow: hidden; }
+.market-detail-close { position: absolute; z-index: 2; top: 10px; right: 12px; width: 38px; height: 38px; border: 1px solid var(--market-line); border-radius: 50%; background: white; color: var(--market-ink); font-size: 22px; cursor: pointer; }
+.market-detail-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.market-detail-image { position: relative; width: 100%; height: clamp(200px, 40vw, 340px); min-width: 0; overflow: hidden; border-radius: 8px; background: #faf8f6; }
+.market-detail-image img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: 100%; max-height: 100%; padding: 12px; object-fit: contain; }
+.market-detail-image .market-image-placeholder { font-size: 13px; }
+.market-detail-copy { display: flex; flex-direction: column; gap: 12px; min-width: 0; overflow-wrap: anywhere; }
+.market-detail-copy .market-brand-label { font-size: 12px; }
+.market-detail-copy h2 { margin: 0; font: 600 25px/1.2 "Space Grotesk", "Segoe UI", sans-serif; }
+.market-detail-copy .market-price { margin: 0; padding: 0; font-size: 25px; }
+.market-detail-copy .market-product-description { font-size: 14px; }
+.market-detail-copy .market-detail-status { margin: 0; color: #725131; font-size: 12px; }
+.market-detail-copy .market-button { width: 100%; min-height: 44px; margin-top: 4px; }
+@media (max-width: 620px) {
+  .market-detail { padding: 50px 16px 18px; }
+  .market-detail-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .market-detail-image { height: min(220px, 35vh); }
+  .market-detail-copy h2 { font-size: 22px; }
+}
 @media (max-width: 900px) {
   .market-header { gap: 16px; }
   .market-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }

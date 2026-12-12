@@ -87,15 +87,22 @@
     document.getElementById("market-detail-title").textContent = card.dataset.name;
     document.getElementById("market-detail-price").textContent = `$${(Number(card.dataset.price) / 100).toFixed(2)}`;
     document.getElementById("market-detail-description").textContent = card.dataset.description.split(" · ")[0];
+    const placeholder = document.getElementById("market-detail-placeholder");
+    detailPhoto.hidden = true;
+    placeholder.hidden = false;
     if (card.dataset.image) {
-      detailPhoto.src = card.dataset.image;
       detailPhoto.alt = `Reference photo of ${card.dataset.name} packaging`;
-      detailPhoto.hidden = false;
+      detailPhoto.src = card.dataset.image;
+      if (detailPhoto.complete && detailPhoto.naturalWidth > 0) {
+        detailPhoto.hidden = false;
+        placeholder.hidden = true;
+      }
     } else {
       detailPhoto.removeAttribute("src");
-      detailPhoto.alt = "Reference product photo pending";
-      detailPhoto.hidden = true;
+      detailPhoto.alt = "";
     }
+    document.body.classList.add("market-detail-open");
+    detail.scrollTop = 0;
     if (typeof detail.showModal === "function") detail.showModal();
     else detail.setAttribute("open", "");
     document.querySelector(".market-detail-close").focus();
@@ -130,10 +137,19 @@
     if (event.target === detail) detail.close();
   });
   detail.addEventListener("close", () => {
+    document.body.classList.remove("market-detail-open");
     if (lastDetailTrigger?.isConnected) lastDetailTrigger.focus();
   });
+  detailPhoto.addEventListener("load", () => {
+    detailPhoto.hidden = false;
+    document.getElementById("market-detail-placeholder").hidden = true;
+  });
+  detailPhoto.addEventListener("error", () => {
+    detailPhoto.hidden = true;
+    document.getElementById("market-detail-placeholder").hidden = false;
+  });
 
-  for (const image of document.querySelectorAll(".market-preview img")) {
+  for (const image of document.querySelectorAll(".market-preview img:not(#market-detail-photo)")) {
     const fallback = () => {
       if (image.classList.contains("market-hero-photo-image")) {
         const note = document.createElement("span");

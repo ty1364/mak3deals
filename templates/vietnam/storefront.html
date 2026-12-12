@@ -106,13 +106,20 @@
 
   <dialog id="market-detail" class="market-detail" aria-labelledby="market-detail-title">
     <button class="market-detail-close" type="button" aria-label="Close product details">×</button>
-    <div class="market-detail-image"><img id="market-detail-photo" alt=""></div>
-    <p id="market-detail-brand" class="market-brand-label"></p>
-    <h2 id="market-detail-title"></h2>
-    <strong id="market-detail-price" class="market-price"></strong>
-    <p id="market-detail-description" class="market-product-description"></p>
-    <p class="market-detail-status">This item is not available to purchase in this design preview.</p>
-    <button class="market-button market-button-disabled" type="button" disabled>Coming soon</button>
+    <div class="market-detail-layout">
+      <div class="market-detail-image">
+        <span id="market-detail-placeholder" class="market-image-placeholder">Product photo pending</span>
+        <img id="market-detail-photo" alt="" hidden>
+      </div>
+      <div class="market-detail-copy">
+        <p id="market-detail-brand" class="market-brand-label"></p>
+        <h2 id="market-detail-title"></h2>
+        <strong id="market-detail-price" class="market-price"></strong>
+        <p id="market-detail-description" class="market-product-description"></p>
+        <p class="market-detail-status">This item is not available to purchase in this design preview.</p>
+        <button class="market-button market-button-disabled" type="button" disabled>Coming soon</button>
+      </div>
+    </div>
   </dialog>
 
   <footer class="market-footer"><a class="market-footer-brand" href="{{ url_for('vietnam.storefront') }}">mak3deals</a><span>Vietnamese products, thoughtfully sourced.</span><span class="market-footer-preview">Local staging preview · No live sales</span></footer>
