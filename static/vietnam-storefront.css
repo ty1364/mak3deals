@@ -1,0 +1,82 @@
+/* Isolated storefront design. Checkout and partner styles are unchanged. */
+body.vn-store-page {
+  --vns-ink: #20272e;
+  --vns-muted: #58636e;
+  --vns-line: #dce1e5;
+  --vns-accent: #b94b18;
+  background: #f6f7f8;
+}
+.vns, .vns * { box-sizing: border-box; }
+.vns [hidden] { display: none !important; }
+.vns {
+  width: min(1320px, 100%);
+  margin: 0 auto;
+  padding: 24px 32px 56px;
+  font: 400 15px/1.5 "DM Sans", "Segoe UI", sans-serif;
+  color: var(--vns-ink);
+}
+.vns :is(h1, h2, h3, p) { margin: 0; }
+.vns a { color: var(--vns-ink); text-decoration: none; font-weight: 600; }
+.vns a:hover { text-decoration: underline; }
+.vns :is(a, button, input, select, summary):focus-visible { outline: 3px solid var(--vns-accent); outline-offset: 3px; }
+.vns-breadcrumb { display: flex; gap: 10px; flex-wrap: wrap; color: var(--vns-muted); font-size: .8rem; }
+.vns-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; padding: 26px 0; }
+.vns .vns-kicker { color: var(--vns-accent); font-size: .7rem; letter-spacing: .14em; font-weight: 800; margin-bottom: 8px; }
+.vns .vns-header h1 { font: 700 clamp(2rem, 4vw, 3rem)/1.1 "DM Sans", sans-serif; letter-spacing: -.045em; color: var(--vns-ink); }
+.vns .vns-subtitle { margin-top: 10px; color: var(--vns-muted); }
+.vns-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; font-size: .85rem; }
+.vns-cart { display: inline-flex; gap: 10px; align-items: center; min-height: 44px; background: white; border: 1px solid var(--vns-line); border-radius: 8px; padding: 10px 14px; }
+.vns-cart span { display: grid; place-items: center; min-width: 24px; height: 24px; padding: 0 5px; background: #fce9dd; border-radius: 100px; color: #8d3611; font-weight: 800; }
+.vns-note { display: flex; gap: 12px; align-items: baseline; padding: 11px 14px; border: 1px solid #ead4b9; border-radius: 6px; background: #fff9ef; color: #6d4b1b; font-size: .78rem; }
+.vns-note strong { flex-shrink: 0; font-size: .71rem; letter-spacing: .05em; }
+.vns-catalog { margin-top: 28px; }
+.vns-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.vns .vns-heading h2 { font: 700 1.65rem/1.2 "DM Sans", sans-serif; color: var(--vns-ink); letter-spacing: -.025em; }
+.vns-heading span { color: var(--vns-muted); font-size: .85rem; }
+.vns-controls { display: flex; gap: 14px; align-items: flex-end; margin-bottom: 20px; }
+.vns-controls label { display: grid; gap: 5px; font-weight: 700; font-size: .8rem; }
+.vns-search { flex: 1; min-width: 0; max-width: 460px; }
+.vns-sort { margin-left: auto; min-width: 155px; }
+.vns .vns-controls :is(input,select) { width: 100%; min-width: 0; min-height: 46px; padding: 9px 12px; border: 1px solid #ced5db; border-radius: 7px; background: #fff; color: var(--vns-ink); font: inherit; font-weight: 400; }
+.vns-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 16px; align-items: stretch; }
+.vns-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--vns-line); border-radius: 10px; background: white; }
+.vns-photo { position: relative; display: grid; place-items: center; aspect-ratio: 1/1; overflow: hidden; padding: 12px; background: white; border-bottom: 1px solid #eef0f2; }
+.vns-photo img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.vns-photo-source { position: absolute; bottom: 6px; right: 6px; background: #fff; padding: 3px 6px; border: 1px solid var(--vns-line); border-radius: 4px; font-size: .55rem; letter-spacing: .04em; }
+.vns-fallback { color: var(--vns-muted); font-size: .7rem; font-weight: 700; }
+.vns-body { flex: 1; display: flex; flex-direction: column; padding: 14px; gap: 7px; overflow-wrap: anywhere; }
+.vns .vns-brand { font-size: .7rem; color: var(--vns-muted); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.vns .vns-body h3 { font: 700 1rem/1.35 "DM Sans", sans-serif; letter-spacing: -.01em; color: var(--vns-ink); }
+.vns-detail, .vns-translation { font-size: .78rem; color: var(--vns-muted); }
+.vns-price { margin-top: auto; padding-top: 9px; display: flex; flex-direction: column; gap: 1px; }
+.vns-price strong { color: var(--vns-ink); font-size: 1.5rem; line-height: 1.2; font-weight: 800; font-variant-numeric: tabular-nums; }
+.vns-price span { color: var(--vns-muted); font-size: .7rem; }
+.vns .vns-stock { font-size: .72rem; color: #6d4b1b; margin-top: 5px; }
+.vns .vns-ready { color: #246140; }
+.vns .vns-button { width: 100%; min-height: 44px; border: 1px solid var(--vns-accent); border-radius: 7px; background: var(--vns-accent); color: white; padding: 9px; font: 700 .78rem/1.3 "DM Sans",sans-serif; cursor: pointer; white-space: normal; }
+.vns .vns-button:not(:disabled):hover { background: #923b13; }
+.vns .vns-disabled { background: #f0f2f4; border-color: #dce1e5; color: #535e68; cursor: not-allowed; }
+.vns-body form { margin: 0; }
+.vns-empty { text-align: center; background: white; padding: 32px 16px; border: 1px solid var(--vns-line); border-radius: 8px; }
+.vns-empty button { margin-top: 12px; padding: 10px; cursor: pointer; }
+.vns-info { margin-top: 26px; background: #fff; border: 1px solid var(--vns-line); border-radius: 8px; padding: 16px; color: var(--vns-muted); font-size: .85rem; }
+.vns-info summary { cursor: pointer; font-weight: 700; color: var(--vns-ink); }
+.vns-info p { margin: 12px 0; }
+@media (max-width: 1180px) { .vns-grid { grid-template-columns: repeat(4,minmax(0,1fr)); } }
+@media (max-width: 900px) { .vns { padding: 20px; } .vns-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (max-width: 640px) {
+  .vns { padding: 16px 12px 32px; }
+  .vns-header { padding: 18px 0; gap: 12px; }
+  .vns-note { display: grid; gap: 3px; }
+  .vns-heading { align-items: center; }
+  .vns .vns-heading h2 { font-size: 1.35rem; }
+  .vns-controls { gap: 8px; flex-wrap: wrap; }
+  .vns-search { flex: 1 1 160px; }
+  .vns-sort { flex: 1 1 120px; min-width: 0; }
+  .vns-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+  .vns-body { padding: 10px; }
+  .vns .vns-body h3 { font-size: .91rem; }
+  .vns-photo { padding: 7px; }
+  .vns-price strong { font-size: 1.35rem; }
+}
+@media (max-width: 340px) { .vns-grid { grid-template-columns: 1fr; } }

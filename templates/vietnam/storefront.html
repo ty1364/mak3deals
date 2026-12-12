@@ -1,19 +1,53 @@
 {% extends "base.html" %}
-{% block title %}Vietnamese Coffee and Goods · Mak3Deals{% endblock %}
-{% block meta %}<meta name="description" content="A staging preview of Vietnamese coffee products, pricing assumptions, and sourcing status.">{% endblock %}
-{% block page_css %}<link rel="stylesheet" href="{{ url_for('static', filename='vietnam.css') }}">{% endblock %}
+{% block title %}Vietnam Collection · Mak3Deals{% endblock %}
+{% block meta %}<meta name="description" content="Browse Vietnamese coffee in the Mak3Deals staging collection.">{% endblock %}
+{% block body_class %}site-page vn-store-page{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{{ url_for('static', filename='vietnam-storefront.css') }}">{% endblock %}
 {% block content %}
-<div class="vn-shell">
-  <div class="vn-ribbon"><span>MAK3DEALS · VIETNAM COLLECTION</span><span>STAGING PREVIEW · NO LIVE SALES</span></div>
-  <section class="vn-hero"><div><p class="vn-kicker">HƯƠNG VỊ VIỆT NAM · A TASTE OF VIETNAM</p><h1>From Vietnam,<br><em>with care.</em></h1><p>Explore a proposed collection of Vietnamese coffee. We are building a careful sourcing process before opening any product for sale.</p><div class="vn-actions"><a class="vn-button" href="#collection">Explore the collection</a><a class="vn-quiet-link" href="{{ url_for('vietnam.track_lookup') }}">Track a demo order →</a></div></div><aside class="vn-origin-card"><span class="vn-origin-sun"></span><p>THE SOURCING PROMISE</p><strong>Source first.<br>Ship with care.</strong><small>Authenticity, availability and import-compliance evidence are reviewed for each product before sale.</small></aside></section>
-  <section class="vn-preview-note"><strong>Development preview</strong><span>Prices shown are proposed USD retail prices. Supplier costs, exchange rate, shipping and import amounts are demo assumptions, not live quotes. No payment or supplier purchase is connected.</span></section>
-  <section id="collection" class="vn-collection"><div class="vn-section-head"><div><p class="vn-kicker">THE FIRST COLLECTION</p><h2>Coffee with a place of origin.</h2><p>Five proposed items supplied for the staging brief. Supplier links, stock and compliance records still need review.</p></div><a class="vn-cart-link" href="{{ url_for('vietnam.cart_page') }}">Cart <b>{{ cart_count }}</b></a></div>
-    <div class="vn-product-grid">
-    {% for card in cards %}{% set p=card.product %}<article class="vn-product-card"><div class="vn-product-art vn-art-{{ loop.index }}" aria-label="Product image pending supplier-approved photography"><span class="vn-art-stamp">PHOTO<br>PENDING</span><span class="vn-art-brand">{{ p.brand }}</span><span class="vn-art-product">{{ p.name_en }}</span><small>Supplier-approved image needed</small></div><div class="vn-product-info"><div class="vn-product-meta"><span>{{ p.brand }}</span><span class="vn-status status-{{ p.compliance_status }}">{{ p.compliance_status|replace('_',' ') }}</span></div><h3>{{ p.name_en }}</h3><p class="vn-name-vi">{{ p.name_vi }}</p><p class="vn-description">{{ p.description }}</p><div class="vn-price"><strong>${{ '%.2f'|format(p.retail_usd_cents / 100) }}</strong><span>proposed retail</span></div>{% if card.blockers %}<div class="vn-blocked"><strong>Not available to order yet</strong><span>{{ card.blockers[0] }}</span></div><button class="vn-button vn-button-disabled" disabled>Coming after sourcing review</button>{% else %}<form method="post" action="{{ url_for('vietnam.add_to_cart', sku=p.sku) }}"><input type="hidden" name="_csrf" value="{{ vn_csrf_token() }}"><button class="vn-button" type="submit">Add to staging cart</button></form>{% endif %}</div></article>{% endfor %}
+{% set photos = {
+'VN-TRUNG-NGUYEN-PREMIUM-425': ('https://bizweb.dktcdn.net/thumb/small/100/447/200/products/slide35-a108e835-6f6e-4848-a816-30aaba6006f0.jpg?v=1708500008877', 'https://z-bluethunder.com/trung-nguyen-premium-blend-coffee-can-425g'),
+'VN-TRUNG-NGUYEN-LEGEND-204': ('https://bizweb.dktcdn.net/thumb/small/100/447/200/products/slide25-ca100c0f-c4a1-40b5-901d-c86b94688d4f.jpg?v=1708500006427', 'https://z-bluethunder.com/trung-nguyen-legend-classic-instant-coffee-204g'),
+'VN-BAO-TIN-S3-500': ('https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mlrwtnsd34sv5f', 'https://shopee.vn/1-g%C3%B3i-500g-C%C3%A0-ph%C3%AA-ch%E1%BB%93n-n%C3%A2u-B%E1%BA%A3o-T%C3%ADn-m%E1%BA%ABu-m%E1%BB%9Bi-S3-i.94279461.21254683698'),
+'VN-BAO-TIN-S4-500': ('https://media.tripmap.vn/marketplace/2026/05/ca-phe-chon-bao-tin-500g-mau-moi-s4-huong-moka-gia-108k-vi-rang-xay-dam-da-1779796847-nzpbrs-380x380.webp', 'https://tripmart.vn/product/ca-phe-chon-bao-tin-500g-mau-moi-s4-huong'),
+'VN-BAO-TIN-S3-S4-1KG': ('https://cf.shopee.vn/file/vn-11134207-820l4-mgyhb0jpejnsdd_tn', 'https://metric.vn/ereport/ca-phe-bao-tin')
+} %}
+<div class="vns">
+  <div class="vns-breadcrumb"><a href="/">Home</a><span>/</span><span>Vietnam collection</span></div>
+  <header class="vns-header">
+    <div><p class="vns-kicker">MAK3DEALS / VIETNAM</p><h1>Vietnamese coffee</h1><p class="vns-subtitle">Explore the collection. Find your next favorite.</p></div>
+    <div class="vns-actions"><a href="{{ url_for('vietnam.track_lookup') }}">Track demo order</a><a class="vns-cart" href="{{ url_for('vietnam.cart_page') }}">Cart <span>{{ cart_count }}</span></a></div>
+  </header>
+  <div class="vns-note"><strong>STAGING PREVIEW</strong><span>No live sales or charges. Proposed USD prices and reference photos await sourcing approval.</span></div>
+  <section aria-labelledby="vns-title" class="vns-catalog">
+    <div class="vns-heading"><h2 id="vns-title">Shop the collection</h2><span id="vns-count" role="status" aria-live="polite">{{ cards|length }} products</span></div>
+    <div class="vns-controls" id="vns-controls" hidden>
+      <label class="vns-search">Search products<input type="search" id="vns-search" placeholder="Search coffee or brand" autocomplete="off"></label>
+      <label class="vns-sort">Sort by<select id="vns-sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name: A–Z</option></select></label>
     </div>
+    <div class="vns-grid" id="vns-grid">
+      {% for card in cards %}{% set p=card.product %}{% set photo=photos.get(p.sku) %}
+      <article class="vns-card" data-name="{{ p.name_en }}" data-price="{{ p.retail_usd_cents }}" data-search="{{ p.brand }} {{ p.name_en }} {{ p.name_vi }}">
+        <div class="vns-photo">
+          {% if photo %}<img src="{{ photo[0] }}" alt="Reference photo of {{ p.name_en }} packaging" loading="lazy" decoding="async" referrerpolicy="no-referrer"><a class="vns-photo-source" href="{{ photo[1] }}" target="_blank" rel="noopener noreferrer">PHOTO SOURCE</a>{% else %}<span class="vns-fallback">PHOTO PENDING</span>{% endif %}
+        </div>
+        <div class="vns-body">
+          <p class="vns-brand">{{ p.brand }}</p>
+          <h3>{{ p.name_en }}</h3>
+          {% if p.name_vi != p.name_en %}<p class="vns-translation" lang="vi">{{ p.name_vi }}</p>{% endif %}
+          <p class="vns-detail">{{ p.description.split(' · ')[0] }}</p>
+          <div class="vns-price"><strong>${{ '%.2f'|format(p.retail_usd_cents / 100) }}</strong><span>proposed retail</span></div>
+          {% if card.blockers %}
+          <p class="vns-stock">Not available to order yet</p><button class="vns-button vns-disabled" type="button" disabled>Coming after sourcing review</button>
+          {% else %}
+          <p class="vns-stock vns-ready">Available for staging checkout</p><form method="post" action="{{ url_for('vietnam.add_to_cart', sku=p.sku) }}"><input type="hidden" name="_csrf" value="{{ vn_csrf_token() }}"><button class="vns-button" type="submit">Add to staging cart</button></form>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <div id="vns-empty" class="vns-empty" hidden><h3>No matching products</h3><p>Try another name or brand.</p><button id="vns-clear" type="button">Clear search</button></div>
   </section>
-  <section class="vn-process"><div><p class="vn-kicker">HOW THIS WILL WORK</p><h2>Order first.<br>Confirm before fulfillment.</h2></div><ol><li><b>01</b><span>Customer submits a checkout request.</span></li><li><b>02</b><span>Payment and supplier availability are verified.</span></li><li><b>03</b><span>A human partner handles supplier purchase and export documents.</span></li><li><b>04</b><span>Import compliance clears before shipment and tracking.</span></li></ol></section>
-  <footer class="vn-footer"><a href="{{ url_for('vietnam.partner_login') }}">Sourcing partner dashboard</a><span>Authenticity and compliance evidence is product-specific.</span></footer>
+  <details class="vns-info"><summary>About the collection and simulated ordering</summary><p>Supplier availability, authenticity and import-compliance evidence must be reviewed before products can be ordered. Reference photos are not approved supplier assets. All checkout, shipment and refund activity is simulated; no money is moved.</p><a href="{{ url_for('vietnam.partner_login') }}">Sourcing partner dashboard</a></details>
 </div>
 {% endblock %}
-
+{% block page_scripts %}<script src="{{ url_for('static', filename='vietnam-storefront.js') }}" defer></script>{% endblock %}
