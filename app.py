@@ -21,6 +21,7 @@ from retailer_deals import (
     status_snapshot,
     upsert_candidate,
 )
+from vietnam_dropshipping import ensure_schema as ensure_vietnam_schema, feature_enabled as vietnam_feature_enabled, register_vietnam
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("MAK3DEALS_SECRET_KEY", "local-development-secret-change-me")
@@ -72,7 +73,7 @@ def add_site_ad_tv(response):
     # have their own dedicated placements. Normal savings pages get one
     # clearly labeled channel, and the homepage puts it in the hero column.
     excluded_paths = {"/submit", "/daily", "/daily-hints", "/games", "/game", "/game/deal-dash", "/game/tile-shift", "/game/bubble-crush", "/game/cart-quest", "/game/vault-runner", "/game/dealway-drift", "/game/deal-dash-royale", "/game/deal-siege", "/about", "/privacy", "/terms", "/affiliate-disclosure", "/contact", "/sources", "/feed-status", "/retailer-deal-admin", "/login", "/signup", "/account"}
-    if request.path not in excluded_paths and response.content_type.startswith("text/html"):
+    if not request.path.startswith("/vietnam") and request.path not in excluded_paths and response.content_type.startswith("text/html"):
         html = response.get_data(as_text=True)
         if "class=\"site-ad-tv\"" not in html:
             hero_match = re.search(r'<section class="hero(?:\s[^\"]*)?">', html)
@@ -129,6 +130,10 @@ def protect_feed_diagnostics():
 @app.before_request
 def setup():
     database = db()
+    sqlite_schema_ready = (
+        not getattr(database, "is_postgres", False)
+        and app.config.get("_SQLITE_SCHEMA_DATABASE") == str(DATABASE)
+    )
     if getattr(database, "is_postgres", False):
         if not app.config.get("_POSTGRES_SCHEMA_READY"):
             ensure_postgres_schema(database)
@@ -136,7 +141,7 @@ def setup():
             ensure_retailer_deal_schema(database)
             ensure_daily_puzzle_schema(database)
             app.config["_POSTGRES_SCHEMA_READY"] = True
-    else:
+    elif not sqlite_schema_ready:
         database.executescript("""CREATE TABLE IF NOT EXISTS deals (
         id INTEGER PRIMARY KEY AUTOINCREMENT, store TEXT, title TEXT,
         description TEXT, city TEXT, category TEXT, link TEXT,
@@ -184,6 +189,13 @@ def setup():
         ensure_feed_schema(database)
         ensure_retailer_deal_schema(database)
         ensure_daily_puzzle_schema(database)
+    # The Vietnam catalog stays opt-in and initializes only in explicitly
+    # enabled staging environments. It shares the app's configured database.
+    if vietnam_feature_enabled():
+        schema_database_key = os.environ.get("DATABASE_URL", "") or str(DATABASE)
+        if app.config.get("_VIETNAM_SCHEMA_DATABASE") != schema_database_key:
+            ensure_vietnam_schema(database)
+            app.config["_VIETNAM_SCHEMA_DATABASE"] = schema_database_key
     # Feed expiry is enforced on every request even if the scheduled importer
     # has not run yet.
     database.execute(
@@ -191,7 +203,7 @@ def setup():
         (date.today().isoformat(),),
     )
     database.commit()
-    if not getattr(database, "is_postgres", False):
+    if not getattr(database, "is_postgres", False) and not sqlite_schema_ready:
         existing_columns = {row[1] for row in database.execute("PRAGMA table_info(deals)").fetchall()}
         for column, definition in {
         "deal_kind": "TEXT DEFAULT 'deal'", "sale_price": "TEXT", "regular_price": "TEXT",
@@ -213,8 +225,10 @@ def setup():
                 database.execute(f"ALTER TABLE submissions ADD COLUMN {column} {definition}")
     # Cleanup is explicit and operator-controlled. App startup must never
     # delete production records as a side effect of a web request.
-    if os.environ.get("MAK3DEALS_PRUNE_LEGACY_DATA") == "1":
+    if not sqlite_schema_ready and os.environ.get("MAK3DEALS_PRUNE_LEGACY_DATA") == "1":
         database.execute("DELETE FROM deals WHERE COALESCE(deal_kind, 'deal') IN ('deal', 'source-hub', 'price-check', 'submission')")
+    if not getattr(database, "is_postgres", False):
+        app.config["_SQLITE_SCHEMA_DATABASE"] = str(DATABASE)
     database.commit()
 
 
@@ -339,6 +353,7 @@ def inject_auth_context():
         "current_user": getattr(g, "current_user", None),
         "accounts_enabled": accounts_enabled(),
         "csrf_token": csrf_token,
+        "vietnam_enabled": vietnam_feature_enabled(),
     }
 
 SORT_OPTIONS = [("featured", "Featured"), ("price_asc", "Cheapest first"), ("price_desc", "Most expensive first"), ("name_asc", "A–Z"), ("name_desc", "Z–A"), ("newest", "Newest first"), ("oldest", "Oldest first")]
@@ -995,6 +1010,9 @@ def submit():
         db().commit()
         return render_template("submit.html", success="Thanks! We will review your deal before publishing it.")
     return render_template("submit.html")
+
+
+register_vietnam(app, db)
 
 if __name__ == "__main__":
     app.run(debug=True)
