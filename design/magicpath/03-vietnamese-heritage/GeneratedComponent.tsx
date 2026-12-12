@@ -162,16 +162,11 @@ export const GeneratedComponent = () => {
         alignItems: 'end',
         margin: '28px 0 16px',
         gap: 20
-      }}><div><div style={{
-            color: T.accent,
-            fontSize: 11,
-            fontWeight: 800,
-            letterSpacing: 2
-          }}>SHOP VIETNAM</div><h2 style={{
+      }}><div><h2 style={{
             fontSize: 28,
             margin: '6px 0',
             fontFamily: T.serif ? 'Georgia,serif' : 'Arial,sans-serif'
-          }}>{only ? 'Saved products' : cat === 'All products' ? 'Discover our first collection' : cat}</h2><span style={{
+          }}>{only ? 'Saved products' : cat === 'All products' ? 'All products' : cat}</h2><span style={{
             color: '#666'
           }}>{items.length} products</span></div><select aria-label="Sort" value={sort} onChange={e => S(e.target.value)} style={{
           background: 'white',

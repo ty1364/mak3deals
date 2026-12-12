@@ -38,3 +38,7 @@ All three MagicPath builds completed. No Flask regression results were obtained 
 ## Founder-approved pricing copy correction
 
 Customer-facing pages and product detail overlays must not display 'Proposed US prices', 'Proposed price', or equivalent internal pricing terminology. Display the numeric USD retail prices normally; keep proposed pricing and cost assumptions in internal documentation/admin only. Preserve staging notices and disabled purchase controls until authorized. Apply the same wording rule when porting to Flask, including removal of the old 'proposed retail' label and 'Proposed USD prices' text.
+
+## Founder copy update and expedited launch scope
+
+Remove redundant SHOP VIETNAM kicker entirely; use simple All products catalog heading. Prioritize a minimal manually fulfilled dropship launch over additional features. Keep purchase controls disabled until owner explicitly authorizes release, supplier/forwarder confirms commercial fulfillment, actual landed cost and delivery terms are known, required business/tax and product import compliance are verified, and checkout/refund/tracking tests pass. Remove public supplier sourcing links and internal review text from final customer-facing storefront (retain provenance internally). MagicPath sync is blocked by its external agent API quota; these GitHub snapshots carry the requested correction.
