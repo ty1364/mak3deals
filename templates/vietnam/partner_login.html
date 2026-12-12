@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Partner Access · Mak3Deals Vietnam{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{{ url_for('static', filename='vietnam.css') }}">{% endblock %}
+{% block content %}<div class="vn-shell vn-narrow"><div class="vn-ribbon"><span>PARTNER PORTAL</span><span>STAGING ACCESS</span></div><p class="vn-kicker">SOURCING PARTNER</p><h1 class="vn-page-title">Partner sign-in</h1><div class="vn-preview-note"><strong>Authorized staging operator only</strong><span>Access requires the separate server-side MAK3DEALS_DROPSHIPPING_ADMIN_TOKEN. It is never stored in the browser or code.</span></div>{% if error %}<p class="vn-alert">{{ error }}</p>{% endif %}<form class="vn-form" method="post"><input type="hidden" name="_csrf" value="{{ vn_csrf_token() }}"><label>Staging access token<input type="password" name="partner_token" autocomplete="current-password" required></label><button class="vn-button">Open dashboard</button></form></div>{% endblock %}
+

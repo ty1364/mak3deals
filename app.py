@@ -21,6 +21,7 @@ from retailer_deals import (
     status_snapshot,
     upsert_candidate,
 )
+from vietnam_dropshipping import ensure_schema as ensure_vietnam_schema, feature_enabled as vietnam_feature_enabled, register_vietnam
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("MAK3DEALS_SECRET_KEY", "local-development-secret-change-me")
@@ -72,6 +73,8 @@ def add_site_ad_tv(response):
     # have their own dedicated placements. Normal savings pages get one
     # clearly labeled channel, and the homepage puts it in the hero column.
     excluded_paths = {"/submit", "/daily", "/daily-hints", "/games", "/game", "/game/deal-dash", "/game/tile-shift", "/game/bubble-crush", "/game/cart-quest", "/game/vault-runner", "/game/dealway-drift", "/game/deal-dash-royale", "/game/deal-siege", "/about", "/privacy", "/terms", "/affiliate-disclosure", "/contact", "/sources", "/feed-status", "/retailer-deal-admin", "/login", "/signup", "/account"}
+    if request.path.startswith("/vietnam"):
+        return response
     if request.path not in excluded_paths and response.content_type.startswith("text/html"):
         html = response.get_data(as_text=True)
         if "class=\"site-ad-tv\"" not in html:
@@ -184,6 +187,8 @@ def setup():
         ensure_feed_schema(database)
         ensure_retailer_deal_schema(database)
         ensure_daily_puzzle_schema(database)
+    if vietnam_feature_enabled():
+        ensure_vietnam_schema(database)
     # Feed expiry is enforced on every request even if the scheduled importer
     # has not run yet.
     database.execute(
@@ -339,6 +344,7 @@ def inject_auth_context():
         "current_user": getattr(g, "current_user", None),
         "accounts_enabled": accounts_enabled(),
         "csrf_token": csrf_token,
+        "vietnam_enabled": vietnam_feature_enabled(),
     }
 
 SORT_OPTIONS = [("featured", "Featured"), ("price_asc", "Cheapest first"), ("price_desc", "Most expensive first"), ("name_asc", "A–Z"), ("name_desc", "Z–A"), ("newest", "Newest first"), ("oldest", "Oldest first")]
@@ -960,6 +966,8 @@ def submit():
         db().commit()
         return render_template("submit.html", success="Thanks! We will review your deal before publishing it.")
     return render_template("submit.html")
+
+register_vietnam(app, db)
 
 if __name__ == "__main__":
     app.run(debug=True)

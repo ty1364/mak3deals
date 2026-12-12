@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Track a Demo Order · Mak3Deals{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{{ url_for('static', filename='vietnam.css') }}">{% endblock %}
+{% block content %}<div class="vn-shell vn-narrow"><div class="vn-ribbon"><span>VIETNAM COLLECTION</span><span>DEMO ORDERS ONLY</span></div><p class="vn-kicker">ORDER LOOKUP</p><h1 class="vn-page-title">Track an order</h1><p>Enter the private tracking code shown when a staging order is created.</p><form class="vn-form" method="post"><input type="hidden" name="_csrf" value="{{ vn_csrf_token() }}"><label>Order tracking code<input name="order_token" required autocomplete="off"></label><button class="vn-button">Find order</button></form></div>{% endblock %}
+
