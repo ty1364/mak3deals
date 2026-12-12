@@ -1,53 +1,121 @@
 {% extends "base.html" %}
-{% block title %}Vietnam Collection · Mak3Deals{% endblock %}
-{% block meta %}<meta name="description" content="Browse Vietnamese coffee in the Mak3Deals staging collection.">{% endblock %}
-{% block body_class %}site-page vn-store-page{% endblock %}
-{% block page_css %}<link rel="stylesheet" href="{{ url_for('static', filename='vietnam-storefront.css') }}">{% endblock %}
+{% block title %}Vietnam Market · Mak3Deals{% endblock %}
+{% block meta %}<meta name="description" content="Preview the Mak3Deals Vietnamese import marketplace design.">{% endblock %}
+{% block body_class %}site-page vn-marketplace-page{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{{ url_for('static', filename='vietnam-storefront.css', v='marketplace-concept02') }}">{% endblock %}
 {% block content %}
 {% set photos = {
-'VN-TRUNG-NGUYEN-PREMIUM-425': ('https://bizweb.dktcdn.net/thumb/small/100/447/200/products/slide35-a108e835-6f6e-4848-a816-30aaba6006f0.jpg?v=1708500008877', 'https://z-bluethunder.com/trung-nguyen-premium-blend-coffee-can-425g'),
-'VN-TRUNG-NGUYEN-LEGEND-204': ('https://bizweb.dktcdn.net/thumb/small/100/447/200/products/slide25-ca100c0f-c4a1-40b5-901d-c86b94688d4f.jpg?v=1708500006427', 'https://z-bluethunder.com/trung-nguyen-legend-classic-instant-coffee-204g'),
-'VN-BAO-TIN-S3-500': ('https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mlrwtnsd34sv5f', 'https://shopee.vn/1-g%C3%B3i-500g-C%C3%A0-ph%C3%AA-ch%E1%BB%93n-n%C3%A2u-B%E1%BA%A3o-T%C3%ADn-m%E1%BA%ABu-m%E1%BB%9Bi-S3-i.94279461.21254683698'),
-'VN-BAO-TIN-S4-500': ('https://media.tripmap.vn/marketplace/2026/05/ca-phe-chon-bao-tin-500g-mau-moi-s4-huong-moka-gia-108k-vi-rang-xay-dam-da-1779796847-nzpbrs-380x380.webp', 'https://tripmart.vn/product/ca-phe-chon-bao-tin-500g-mau-moi-s4-huong'),
-'VN-BAO-TIN-S3-S4-1KG': ('https://cf.shopee.vn/file/vn-11134207-820l4-mgyhb0jpejnsdd_tn', 'https://metric.vn/ereport/ca-phe-bao-tin')
+  'VN-TRUNG-NGUYEN-PREMIUM-425': 'https://bizweb.dktcdn.net/thumb/small/100/447/200/products/slide35-a108e835-6f6e-4848-a816-30aaba6006f0.jpg?v=1708500008877',
+  'VN-TRUNG-NGUYEN-LEGEND-204': 'https://sudospaces.com/rootsvn/2025/02/tea00200-large.png',
+  'VN-BAO-TIN-S3-500': 'https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mlrwtnsd34sv5f',
+  'VN-BAO-TIN-S4-500': 'https://media.tripmap.vn/marketplace/2026/05/ca-phe-chon-bao-tin-500g-mau-moi-s4-huong-moka-gia-108k-vi-rang-xay-dam-da-1779796847-nzpbrs-380x380.webp',
+  'VN-BAO-TIN-S3-S4-1KG': 'https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/3d6d94638be6430bb555c6dfda51dfc0~tplv-aphluv4xwc-resize-jpeg%3A800%3A800.jpeg?dr=15584&from=1826719393&idc=my&ps=933b5bde&shcp=607f11de&shp=6ce186a1&t=555f072d'
 } %}
-<div class="vns">
-  <div class="vns-breadcrumb"><a href="/">Home</a><span>/</span><span>Vietnam collection</span></div>
-  <header class="vns-header">
-    <div><p class="vns-kicker">MAK3DEALS / VIETNAM</p><h1>Vietnamese coffee</h1><p class="vns-subtitle">Explore the collection. Find your next favorite.</p></div>
-    <div class="vns-actions"><a href="{{ url_for('vietnam.track_lookup') }}">Track demo order</a><a class="vns-cart" href="{{ url_for('vietnam.cart_page') }}">Cart <span>{{ cart_count }}</span></a></div>
+{% set categories = ['All products', 'Coffee & tea', 'Food & pantry', 'Home & living', 'Style & accessories', 'Gifts'] %}
+<div class="market-preview">
+  <div class="market-ribbon">VIETNAM <span aria-hidden="true">→</span> UNITED STATES <span class="market-ribbon-dot">·</span> DESIGN PREVIEW <span class="market-ribbon-dot">·</span> NO LIVE SALES</div>
+
+  <header class="market-header">
+    <a class="market-brand" href="{{ url_for('vietnam.storefront') }}" aria-label="Mak3Deals Vietnam Market home">
+      <span class="market-brand-name">mak<span>3</span>deals</span>
+      <span class="market-brand-caption">THE VIETNAM MARKET</span>
+    </a>
+    <label class="market-search">
+      <span class="market-visually-hidden">Search Vietnamese products, brands and more</span>
+      <input id="market-search" type="search" placeholder="Search Vietnamese products, brands and more" autocomplete="off">
+    </label>
+    <button id="market-saved" class="market-header-action" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> Saved (<span id="market-saved-count">0</span>)</button>
+    <a class="market-bag" href="{{ url_for('vietnam.cart_page') }}" aria-label="Staging bag, {{ cart_count }} items">Bag <span aria-hidden="true">·</span> {{ cart_count }}</a>
   </header>
-  <div class="vns-note"><strong>STAGING PREVIEW</strong><span>No live sales or charges. Proposed USD prices and reference photos await sourcing approval.</span></div>
-  <section aria-labelledby="vns-title" class="vns-catalog">
-    <div class="vns-heading"><h2 id="vns-title">Shop the collection</h2><span id="vns-count" role="status" aria-live="polite">{{ cards|length }} products</span></div>
-    <div class="vns-controls" id="vns-controls" hidden>
-      <label class="vns-search">Search products<input type="search" id="vns-search" placeholder="Search coffee or brand" autocomplete="off"></label>
-      <label class="vns-sort">Sort by<select id="vns-sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name: A–Z</option></select></label>
-    </div>
-    <div class="vns-grid" id="vns-grid">
-      {% for card in cards %}{% set p=card.product %}{% set photo=photos.get(p.sku) %}
-      <article class="vns-card" data-name="{{ p.name_en }}" data-price="{{ p.retail_usd_cents }}" data-search="{{ p.brand }} {{ p.name_en }} {{ p.name_vi }}">
-        <div class="vns-photo">
-          {% if photo %}<img src="{{ photo[0] }}" alt="Reference photo of {{ p.name_en }} packaging" loading="lazy" decoding="async" referrerpolicy="no-referrer"><a class="vns-photo-source" href="{{ photo[1] }}" target="_blank" rel="noopener noreferrer">PHOTO SOURCE</a>{% else %}<span class="vns-fallback">PHOTO PENDING</span>{% endif %}
+
+  <nav class="market-categories" aria-label="Product categories">
+    {% for category in categories %}
+    <button type="button" class="market-category{% if loop.first %} is-active{% endif %}" data-category="{{ category }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ category }}</button>
+    {% endfor %}
+  </nav>
+
+  <div class="market-main">
+    <section class="market-hero" aria-labelledby="market-hero-title">
+      <div class="market-hero-copy">
+        <p class="market-eyebrow">DISCOVER THE COLLECTION</p>
+        <h1 id="market-hero-title">Your next favorite find is here.</h1>
+        <p>Explore Vietnamese products, all in one marketplace.</p>
+        <a id="market-explore" class="market-button market-button-primary" href="#market-catalog">Explore coffee <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="market-hero-art" aria-label="Vietnamese coffee reference photography">
+        <div class="market-hero-photo market-hero-photo-1"><img class="market-hero-photo-image" src="{{ photos['VN-TRUNG-NGUYEN-PREMIUM-425'] }}" alt="Reference photo: Trung Nguyên Premium Blend coffee tin" referrerpolicy="no-referrer"></div>
+        <div class="market-hero-photo market-hero-photo-2"><img class="market-hero-photo-image" src="{{ photos['VN-TRUNG-NGUYEN-LEGEND-204'] }}" alt="Reference photo: Trung Nguyên Legend Classic coffee" referrerpolicy="no-referrer"></div>
+        <span class="market-photo-caption">Reference photography</span>
+      </div>
+    </section>
+
+    <section id="market-catalog" class="market-catalog" aria-labelledby="market-catalog-title">
+      <div class="market-catalog-heading">
+        <div>
+          <h2 id="market-catalog-title">All products</h2>
+          <p id="market-result-count" role="status" aria-live="polite">{{ cards|length }} products</p>
         </div>
-        <div class="vns-body">
-          <p class="vns-brand">{{ p.brand }}</p>
-          <h3>{{ p.name_en }}</h3>
-          {% if p.name_vi != p.name_en %}<p class="vns-translation" lang="vi">{{ p.name_vi }}</p>{% endif %}
-          <p class="vns-detail">{{ p.description.split(' · ')[0] }}</p>
-          <div class="vns-price"><strong>${{ '%.2f'|format(p.retail_usd_cents / 100) }}</strong><span>proposed retail</span></div>
-          {% if card.blockers %}
-          <p class="vns-stock">Not available to order yet</p><button class="vns-button vns-disabled" type="button" disabled>Coming after sourcing review</button>
-          {% else %}
-          <p class="vns-stock vns-ready">Available for staging checkout</p><form method="post" action="{{ url_for('vietnam.add_to_cart', sku=p.sku) }}"><input type="hidden" name="_csrf" value="{{ vn_csrf_token() }}"><button class="vns-button" type="submit">Add to staging cart</button></form>
-          {% endif %}
-        </div>
-      </article>
-      {% endfor %}
-    </div>
-    <div id="vns-empty" class="vns-empty" hidden><h3>No matching products</h3><p>Try another name or brand.</p><button id="vns-clear" type="button">Clear search</button></div>
-  </section>
-  <details class="vns-info"><summary>About the collection and simulated ordering</summary><p>Supplier availability, authenticity and import-compliance evidence must be reviewed before products can be ordered. Reference photos are not approved supplier assets. All checkout, shipment and refund activity is simulated; no money is moved.</p><a href="{{ url_for('vietnam.partner_login') }}">Sourcing partner dashboard</a></details>
+        <label class="market-sort-label">
+          <span class="market-visually-hidden">Sort products</span>
+          <select id="market-sort" aria-label="Sort products">
+            <option value="featured">Featured</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+            <option value="name">Name: A–Z</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="market-grid" class="market-grid">
+        {% for card in cards %}{% set p = card.product %}{% set photo = photos.get(p.sku) %}
+        <article class="market-card" data-sku="{{ p.sku }}" data-name="{{ p.name_en }}" data-brand="{{ p.brand }}" data-search="{{ p.brand }} {{ p.name_en }} {{ p.name_vi }} {{ p.description }}" data-price="{{ p.retail_usd_cents }}" data-category="Coffee & tea" data-image="{{ photo or '' }}" data-description="{{ p.description }}" data-blocked="{{ 'true' if card.blockers else 'false' }}">
+          <button class="market-save" type="button" aria-label="Save {{ p.name_en }}" aria-pressed="false"><span aria-hidden="true">♡</span></button>
+          <button class="market-product-image" type="button" data-open-detail aria-label="View {{ p.name_en }} details">
+            <span class="market-image-placeholder">Reference photo pending</span>
+            {% if photo %}<img src="{{ photo }}" alt="Reference photo of {{ p.name_en }} packaging" loading="lazy" decoding="async" referrerpolicy="no-referrer">{% endif %}
+          </button>
+          <div class="market-card-copy">
+            <p class="market-brand-label">{{ p.brand }}</p>
+            <h3>{{ p.name_en }}</h3>
+            {% if p.name_vi != p.name_en %}<p class="market-vietnamese-name" lang="vi">{{ p.name_vi }}</p>{% endif %}
+            <p class="market-product-description">{{ p.description.split(' · ')[0] }}</p>
+            <strong class="market-price">${{ '%.2f'|format(p.retail_usd_cents / 100) }}</strong>
+            {% if card.blockers %}
+            <p class="market-availability">Coming soon</p>
+            <button class="market-button market-button-disabled" type="button" disabled>Not available yet</button>
+            {% else %}
+            <p class="market-availability">Staging checkout only</p>
+            <form class="market-staging-form" method="post" action="{{ url_for('vietnam.add_to_cart', sku=p.sku) }}">
+              <input type="hidden" name="_csrf" value="{{ vn_csrf_token() }}">
+              <button class="market-button market-button-primary" type="submit">Add to staging bag</button>
+            </form>
+            {% endif %}
+            <button class="market-view-details" type="button" data-open-detail>View product details</button>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <div id="market-empty" class="market-empty" hidden>
+        <h3>No products in this view</h3>
+        <p>Try another search or category.</p>
+        <button id="market-reset" class="market-button" type="button">Show all products</button>
+      </div>
+      <p class="market-staging-note"><strong>Staging preview.</strong> Prices and reference photos are for design review only. Product availability, image rights, supplier terms, shipping, and import compliance are not confirmed. No live orders or charges are enabled.</p>
+    </section>
+  </div>
+
+  <dialog id="market-detail" class="market-detail" aria-labelledby="market-detail-title">
+    <button class="market-detail-close" type="button" aria-label="Close product details">×</button>
+    <div class="market-detail-image"><img id="market-detail-photo" alt=""></div>
+    <p id="market-detail-brand" class="market-brand-label"></p>
+    <h2 id="market-detail-title"></h2>
+    <strong id="market-detail-price" class="market-price"></strong>
+    <p id="market-detail-description" class="market-product-description"></p>
+    <p class="market-detail-status">This item is not available to purchase in this design preview.</p>
+    <button class="market-button market-button-disabled" type="button" disabled>Coming soon</button>
+  </dialog>
+
+  <footer class="market-footer"><a class="market-footer-brand" href="{{ url_for('vietnam.storefront') }}">mak3deals</a><span>Vietnamese products, thoughtfully sourced.</span><span class="market-footer-preview">Local staging preview · No live sales</span></footer>
 </div>
 {% endblock %}
-{% block page_scripts %}<script src="{{ url_for('static', filename='vietnam-storefront.js') }}" defer></script>{% endblock %}
+{% block page_scripts %}<script src="{{ url_for('static', filename='vietnam-storefront.js', v='marketplace-concept02') }}" defer></script>{% endblock %}
