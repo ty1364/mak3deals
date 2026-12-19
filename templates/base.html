@@ -7,7 +7,7 @@
   {% block meta %}<meta name="description" content="Mak3Deals helps shoppers find individual products, verified savings, and practical shopping guidance.">{% endblock %}
   <meta name="google-adsense-account" content="ca-pub-3943554631291586">
   <meta name="impact-site-verification" content="b2f54a01-2fd5-4e42-a72c-2b130d5c7469">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3943554631291586" crossorigin="anonymous"></script>
+  {% if not (vietnam_enabled and request.path.startswith('/vietnam')) %}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3943554631291586" crossorigin="anonymous"></script>{% endif %}
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='deals.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='site-shell.css', v='site-wide-v2') }}">
@@ -30,6 +30,7 @@
         <a class="{% if request.path == '/daily' %}is-active{% endif %}" href="/daily">Daily challenge</a>
         <a class="{% if request.path == '/watchlist' %}is-active{% endif %}" href="/watchlist">Watchlist</a>
         <a class="{% if request.path == '/submit' %}is-active{% endif %}" href="/submit">Submit a Deal</a>
+        {% if vietnam_enabled %}<a class="{% if request.path.startswith('/vietnam') %}is-active{% endif %}" href="/vietnam">Vietnam Market</a>{% endif %}
         {% if accounts_enabled %}{% if current_user %}<a class="{% if request.path == '/account' %}is-active{% endif %}" href="/account">Account</a>{% else %}<a class="{% if request.path in ['/login', '/signup'] %}is-active{% endif %}" href="/login">Log in</a>{% endif %}{% endif %}
       </nav>
     </div>

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Cổng đối tác · Mak3Deals{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{{ url_for('static', filename='vietnam.css') }}">{% endblock %}
+{% block content %}
+{% set lang = request.args.get('lang', 'vi') %}
+<div class="vn-shell vn-dashboard" lang="{{ 'en' if lang == 'en' else 'vi' }}">
+  <div class="vn-ribbon"><span>MAK3DEALS · CỔNG ĐỐI TÁC</span><span>STAGING · KHÔNG CÓ ĐƠN HÀNG THẬT</span></div>
+  <div class="vn-dashboard-head">
+    <div><p class="vn-kicker">ĐỐI TÁC HOÀN TẤT ĐƠN HÀNG · {{ partner_id }}</p>
+      {% if lang == 'en' %}<h1 class="vn-page-title">Fulfillment dashboard</h1><p>Only orders assigned to your partner account appear here.</p>
+      {% else %}<h1 class="vn-page-title">Bảng điều hành hoàn tất đơn hàng</h1><p>Chỉ các đơn hàng được giao cho tài khoản đối tác của bạn mới hiển thị tại đây.</p>{% endif %}
+    </div>
+    <div><a href="{{ url_for('vietnam.fulfillment_dashboard', lang='vi' if lang == 'en' else 'en') }}">{{ 'Tiếng Việt' if lang == 'en' else 'English' }}</a>
+      <form method="post" action="{{ url_for('vietnam.partner_logout') }}"><input type="hidden" name="_csrf" value="{{ vn_csrf_token() }}"><button class="vn-text-button">{{ 'Sign out' if lang == 'en' else 'Đăng xuất' }}</button></form></div>
+  </div>
+  <div class="vn-preview-note"><strong>{{ 'Staging safeguards are active' if lang == 'en' else 'Chế độ thử nghiệm an toàn đang bật' }}</strong><span>{{ 'No payments, supplier purchases, or customer emails are sent by this portal.' if lang == 'en' else 'Cổng này không thu tiền, không mua hàng từ nhà cung cấp và không gửi email cho khách hàng.' }}</span></div>
+  {% with messages=get_flashed_messages(with_categories=true) %}{% if messages %}<div class="vn-flashes">{% for category,message in messages %}<p class="vn-flash {{ category }}">{{ message }}</p>{% endfor %}</div>{% endif %}{% endwith %}
+  <section id="orders" class="vn-admin-section"><div class="vn-admin-heading"><div><p class="vn-kicker">{{ 'CÔNG VIỆC ĐƯỢC GIAO' if lang != 'en' else 'ASSIGNED WORK' }}</p><h2>{{ 'Đơn hàng chờ xử lý' if lang != 'en' else 'Orders to fulfill' }}</h2></div><span>{{ orders|length }}</span></div>
+    {% for row in orders %}{% set order=row['order'] %}<article class="vn-order-admin">
+      <div class="vn-order-admin-head"><div><p class="vn-kicker">{{ order.order_token }}</p><h3>{{ order.customer_name }}</h3><p>{{ order.destination }} · {{ order.order_status|replace('_',' ')|title }}</p></div></div>
+      <ul>{% for item in row['items'] %}<li>{{ item.product_name }} × {{ item.quantity }}</li>{% endfor %}</ul>
+      {% if order.order_status == 'domestic_shipment_in_transit' %}<form class="vn-inline-form" method="post" action="{{ url_for('vietnam.confirm_receipt', token=order.order_token) }}"><input type="hidden" name="_csrf" value="{{ vn_csrf_token() }}"><label>{{ 'Ghi chú khi nhận hàng / Receipt note' if lang != 'en' else 'Receipt note' }}<input name="receipt_note" maxlength="500" placeholder="{{ 'Tình trạng gói hàng, thiếu hoặc hư hỏng' if lang != 'en' else 'Package condition, missing or damaged items' }}"></label><button class="vn-button">{{ 'Xác nhận đã nhận hàng' if lang != 'en' else 'Confirm package received' }}</button></form>
+      {% elif order.order_status == 'received_in_vietnam' %}<form class="vn-inline-form" method="post" action="{{ url_for('vietnam.add_tracking', token=order.order_token) }}"><input type="hidden" name="_csrf" value="{{ vn_csrf_token() }}"><label>{{ 'Mã theo dõi quốc tế' if lang != 'en' else 'International tracking number' }}<input name="tracking_number" maxlength="100" required></label><button class="vn-button">{{ 'Xác nhận gửi hàng' if lang != 'en' else 'Confirm dispatch' }}</button></form>
+      {% elif order.order_status == 'international_shipment_dispatched' %}<p>{{ 'Đã ghi nhận mã theo dõi:' if lang != 'en' else 'Tracking recorded:' }} {{ order.tracking_number }}</p>
+      {% else %}<p>{{ 'Đơn chưa đến bước xử lý của đối tác.' if lang != 'en' else 'This order is not yet ready for partner handling.' }}</p>{% endif %}
+      <a href="{{ url_for('vietnam.track_order', token=order.order_token) }}">{{ 'Xem dòng thời gian đơn hàng' if lang != 'en' else 'View customer order timeline' }} →</a>
+    </article>{% else %}<p class="vn-muted">{{ 'Chưa có đơn hàng nào được giao cho bạn.' if lang != 'en' else 'No orders are assigned to your account.' }}</p>{% endfor %}
+  </section>
+  <p class="vn-admin-foot">{{ 'Không có quyền truy cập giá vốn, thanh toán, cài đặt quản trị hoặc đơn hàng chưa được giao.' if lang != 'en' else 'You cannot access procurement costs, payments, admin settings, or unassigned orders.' }}</p>
+</div>
+{% endblock %}
