@@ -35,6 +35,10 @@ python app.py
 
 Open `/vietnam`. Do not reuse staging secrets on a deployed service.
 
+## Remote phone review
+
+The separate free Render review service may use a temporary SQLite file only when both `MAK3DEALS_DROPSHIPPING_STAGING=1` and `MAK3DEALS_ALLOW_EPHEMERAL_SQLITE_STAGING=1` are set. This exception is limited to opt-in staging and does not relax the production `DATABASE_URL` requirement. Set a fresh `MAK3DEALS_SECRET_KEY`, separate high-entropy admin and partner tokens, and `MAK3DEALS_COOKIE_SECURE=1`; do not put any production credentials or database URL on this service. Render's free filesystem is ephemeral, so carts, orders, and demo edits can disappear on restart or redeploy. Use this link for visual and workflow review only.
+
 ## Reference pricing model
 
 Catalog supplier amounts and USD listing prices are supplied reference figures, not confirmed quotes or landed costs. VND/USD defaults to 25,000 only as a demo assumption. Shipping, import, tax and payment costs are manually configurable placeholders. The Bảo Tín per-bag amounts are estimates derived from the bundle price. The model separates projected profit from actual entered costs, but it is not an accounting, tax or legal determination.

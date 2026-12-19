@@ -9,6 +9,7 @@ import hashlib
 from unittest.mock import patch
 
 import app as mak3app
+import database as database_module
 import vietnam_dropshipping as vietnam_module
 from vietnam_dropshipping import _product_economics
 
@@ -53,6 +54,32 @@ class VietnamDropshippingStagingTests(unittest.TestCase):
             return connection.execute(query, params).fetchone()
         finally:
             connection.close()
+
+    def test_render_ephemeral_database_requires_both_staging_flags(self):
+        with patch.dict(os.environ, {
+            "RENDER": "true", "DATABASE_URL": "",
+            "MAK3DEALS_DROPSHIPPING_STAGING": "0",
+            "MAK3DEALS_ALLOW_EPHEMERAL_SQLITE_STAGING": "1",
+        }, clear=True):
+            with self.assertRaisesRegex(RuntimeError, "DATABASE_URL"):
+                database_module.connect_database(self.database_path)
+        with patch.dict(os.environ, {
+            "RENDER": "true", "DATABASE_URL": "",
+            "MAK3DEALS_DROPSHIPPING_STAGING": "1",
+            "MAK3DEALS_ALLOW_EPHEMERAL_SQLITE_STAGING": "0",
+        }, clear=True):
+            with self.assertRaisesRegex(RuntimeError, "DATABASE_URL"):
+                database_module.connect_database(self.database_path)
+        with patch.dict(os.environ, {
+            "RENDER": "true", "DATABASE_URL": "",
+            "MAK3DEALS_DROPSHIPPING_STAGING": "1",
+            "MAK3DEALS_ALLOW_EPHEMERAL_SQLITE_STAGING": "1",
+        }, clear=True):
+            connection = database_module.connect_database(self.database_path)
+            try:
+                self.assertEqual(connection.execute("SELECT 1").fetchone()[0], 1)
+            finally:
+                connection.close()
 
     def checkout_data(self, client):
         client.get("/vietnam/checkout")

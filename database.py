@@ -95,7 +95,12 @@ def connect_database(sqlite_path):
     if url.startswith(("postgres://", "postgresql://")):
         return PostgresConnection(url)
     if os.environ.get("RENDER") == "true":
-        raise RuntimeError("DATABASE_URL must be configured for a Render deployment.")
+        ephemeral_review_db = (
+            os.environ.get("MAK3DEALS_DROPSHIPPING_STAGING") == "1"
+            and os.environ.get("MAK3DEALS_ALLOW_EPHEMERAL_SQLITE_STAGING") == "1"
+        )
+        if not ephemeral_review_db:
+            raise RuntimeError("DATABASE_URL must be configured for a Render deployment.")
     connection = sqlite3.connect(sqlite_path)
     connection.row_factory = sqlite3.Row
     return connection
